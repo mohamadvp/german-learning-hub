@@ -1,8 +1,10 @@
+import DOMPurify from "isomorphic-dompurify";
 import Link from "next/link";
 import GrammarNav from "@/components/GrammarNav";
 import Related from "@/components/Related";
 import Speak from "@/components/Speak";
 import { LEVELS, relatedOf } from "@/lib/content";
+import { cleanHtml } from "@/lib/richtext";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -21,7 +23,9 @@ export default async function Page({ params }) {
         <h1 lang="de" className="text-2xl font-bold lg:text-3xl">{g.title}</h1>
         <section className="rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="mb-2 text-sm font-semibold text-slate-400 uppercase">Explanation</h2>
-          <p className="whitespace-pre-line">{g.explanation}</p>
+          {g.html
+            ? <div className="rich" dangerouslySetInnerHTML={{ __html: cleanHtml(DOMPurify, g.html) }} />
+            : <p className="whitespace-pre-line">{g.explanation}</p>}
           {g.fa && <p lang="fa" className="mt-3 rounded-xl bg-sky-50 p-3 whitespace-pre-line">{g.fa}</p>}
         </section>
         {g.examples?.length > 0 && (

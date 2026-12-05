@@ -21,15 +21,14 @@ Shared German A2.1 course materials. Next.js + Tailwind, static export, free on 
 
 Site address: https://YOUR_USERNAME.github.io/german-learning-hub/
 
-## Admin page
-Address: `/admin/` (not linked in the menu; bookmark it). Anyone can open it, but only a valid token can publish.
+## Admin page (on your computer only)
+    npm install
+    git pull
+    npm run admin      # then open http://localhost:3000/admin/
 
-Create the token once: GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.
-Repository access: **only this repository**. Permissions: **Contents: Read and write**. Set an expiry date.
-Never put the token in the code or share it. "Remember on this device" stores it in the browser, which is shared by all your github.io sites.
-
-Without a token, the page saves drafts in the open tab and lets you download the JSON files.
-After publishing in the admin page, run `git pull` before editing files on your computer.
+**Save** writes the files in `content/`. **Publish to GitHub** commits `content/` and `public/audio/` and runs `git push`
+with the git login your computer already has (for example SSH or GitHub Desktop's / Git Credential Manager's sign-in).
+`git push` must work once in the terminal first. The live website has no editor and never asks for a token.
 
 ## Add content by hand
 Edit the files in `content/a2-1/`, then commit and push (editing on github.com also works).

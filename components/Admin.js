@@ -1,14 +1,25 @@
 "use client";
 import { useEffect, useState } from "react";
-import { readAll, toJson, writeFile } from "@/lib/admin";
+import DOMPurify from "dompurify";
+import RichEditor from "./RichEditor";
+import { cleanHtml, textToHtml } from "@/lib/richtext";
+
+const SERVER = "http://localhost:4600";
+async function call(path, body) {
+  const res = await fetch(SERVER + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" })
+    .catch(() => { throw new Error("Admin server not running. Start it with: npm run admin"); });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error);
+  return json;
+}
 
 const PERSONS = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
 const PREFIX = { grammar: "g", vocabulary: "v", phrases: "p", stories: "s", points: "n", expressions: "e" };
-const EMPTY = { id: "", topic: "", title: "", word: "", type: "noun", article: "", plural: "", fa: "", explanation: "", case: "", audio: "", praesens: ["", "", "", "", "", ""], perfekt: "", examples: "", related: [] };
+const EMPTY = { id: "", topic: "", title: "", word: "", type: "noun", article: "", plural: "", fa: "", explanation: "", html: "", case: "", audio: "", praesens: ["", "", "", "", "", ""], perfekt: "", examples: "", related: [] };
 const nameOf = (i) => [i.article, i.word].filter(Boolean).join(" ") || i.title;
 const slug = (s) => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const toForm = (i) => ({ ...EMPTY, ...i, praesens: i.forms?.praesens ?? EMPTY.praesens, perfekt: i.forms?.perfekt ?? "",
+const toForm = (i) => ({ ...EMPTY, ...i, html: i.html ?? (i.explanation ? textToHtml(i.explanation) : ""), praesens: i.forms?.praesens ?? EMPTY.praesens, perfekt: i.forms?.perfekt ?? "",
   examples: (i.examples ?? []).map((e) => `${e.de} | ${e.fa}`).join("\n"), related: i.related ?? [] });
 
 // Turns the form into the JSON item. Unknown fields of an existing item are kept.
@@ -33,7 +44,14 @@ function toItem(form, section, original) {
   } else {
     if (!form.title.trim()) throw new Error("Please enter a title.");
     item.title = form.title.trim();
-    set("explanation", form.explanation.trim());
+    if (section === "grammar") {
+      // "html" is what readers see; "explanation" is its plain text for previews and search.
+      const html = cleanHtml(DOMPurify, form.html);
+      const box = new DOMParser().parseFromString(html.replace(/<\/(p|div|h\d|li|tr|td|th)>|<br>/g, "$& "), "text/html");
+      const plain = box.body.textContent.replace(/\s+/g, " ").trim();
+      set("html", plain ? html : "");
+      set("explanation", plain);
+    } else set("explanation", form.explanation.trim());
   }
   set("fa", form.fa.trim());
   set("audio", form.audio.trim());
@@ -54,44 +72,22 @@ function Field({ label, children }) {
 
 export default function Admin({ levels, sections }) {
   const names = Object.keys(sections);
-  const [cfg, setCfg] = useState({ owner: "", repo: "", branch: "main", token: "" });
-  const [remember, setRemember] = useState(false);
-  const [connected, setConnected] = useState(false);
   const [level, setLevel] = useState(Object.keys(levels)[0]);
-  const [section, setSection] = useState("vocabulary");
+  const [section, setSection] = useState("grammar");
   const [data, setData] = useState(levels[Object.keys(levels)[0]]);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(EMPTY);
+  const [version, setVersion] = useState(0); // remounts the rich editor
   const [status, setStatus] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [changed, setChanged] = useState([]);
+  const [busy, setBusy] = useState(true);
 
-  useEffect(() => {
-    const guess = { owner: location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "", repo: (process.env.NEXT_PUBLIC_BASE_PATH || "").slice(1) || "german-learning-hub" };
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem("glh-admin") || "{}"); } catch {}
-    setCfg((c) => ({ ...c, ...guess, ...saved }));
-    setRemember(Boolean(saved.token));
-  }, []);
-
-  const reset = () => { setEditing(null); setForm(EMPTY); };
+  const open = (item) => { setEditing(item); setForm(item ? toForm(item) : EMPTY); setVersion((v) => v + 1); };
+  const reset = () => open(null);
   const up = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const run = async (fn) => { setBusy(true); setStatus("Working…"); try { await fn(); } catch (e) { setStatus("⚠️ " + e.message); } setBusy(false); };
-  const plain = (files) => Object.fromEntries(names.map((s) => [s, files[s].items]));
+  const load = (l) => call(`/content?level=${l}`);
 
-  const connect = (e) => { e.preventDefault(); run(async () => {
-    setData(plain(await readAll(cfg, level, names)));
-    setConnected(true); setChanged([]); reset();
-    try { if (remember) localStorage.setItem("glh-admin", JSON.stringify(cfg)); else localStorage.removeItem("glh-admin"); } catch {}
-    setStatus("✅ Connected. Changes are published to GitHub.");
-  }); };
-
-  const disconnect = () => {
-    try { localStorage.removeItem("glh-admin"); } catch {}
-    setCfg((c) => ({ ...c, token: "" })); setConnected(false); setRemember(false); setStatus("Token removed from this device.");
-  };
-
-  const changeLevel = (next) => { setLevel(next); setData(levels[next]); setConnected(false); setChanged([]); reset(); setStatus(""); };
+  useEffect(() => { run(async () => { setData(await load(level)); setStatus(""); }); }, [level]); // eslint-disable-line
 
   const newId = (item, all) => {
     const base = `${PREFIX[section]}-${slug(item.word || item.title) || "item"}`;
@@ -103,44 +99,31 @@ export default function Admin({ levels, sections }) {
 
   const save = (e) => { e.preventDefault(); run(async () => {
     const item = toItem(form, section, editing ?? {});
-    const files = connected ? await readAll(cfg, level, names) : null;
-    const all = files ? plain(files) : data;
+    const all = await load(level);
     if (!editing) item.id = newId(item, all);
     else if (!all[section].some((i) => i.id === editing.id)) throw new Error("This item no longer exists. Reload the page.");
-    const items = editing ? all[section].map((i) => (i.id === editing.id ? item : i)) : [...all[section], item];
-    if (connected) await writeFile(cfg, level, section, items, files[section].sha, `${editing ? "Update" : "Add"} ${item.id}`);
-    else setChanged((c) => [...new Set([...c, section])]);
-    setData({ ...all, [section]: items });
-    reset();
-    setStatus(connected ? `✅ Published “${nameOf(item)}”. The site updates in a few minutes.` : `Saved “${nameOf(item)}” in this tab only. Download the file below.`);
+    const next = { ...all, [section]: editing ? all[section].map((i) => (i.id === editing.id ? item : i)) : [...all[section], item] };
+    await call(`/content?level=${level}`, next);
+    setData(next); reset();
+    setStatus(`✅ Saved “${nameOf(item)}” on your computer. Press “Publish to GitHub” when ready.`);
   }); };
 
-  // Links to the deleted item are removed first, so every commit stays valid.
   const remove = () => {
     if (!confirm(`Delete “${nameOf(editing)}”?`)) return;
     run(async () => {
-      const files = connected ? await readAll(cfg, level, names) : null;
-      const next = { ...(files ? plain(files) : data) };
-      const touched = [];
-      for (const s of names) {
-        if (!next[s].some((i) => i.related?.includes(editing.id))) continue;
-        next[s] = next[s].map((i) => (i.related ? { ...i, related: i.related.filter((r) => r !== editing.id) } : i));
-        touched.push(s);
-        if (connected) files[s].sha = (await writeFile(cfg, level, s, next[s], files[s].sha, `Unlink ${editing.id}`)).content.sha;
-      }
-      next[section] = next[section].filter((i) => i.id !== editing.id);
-      if (connected) await writeFile(cfg, level, section, next[section], files[section].sha, `Delete ${editing.id}`);
-      else setChanged((c) => [...new Set([...c, ...touched, section])]);
+      const all = await load(level);
+      const next = Object.fromEntries(names.map((s) => [s, all[s].filter((i) => i.id !== editing.id)
+        .map((i) => (i.related ? { ...i, related: i.related.filter((r) => r !== editing.id) } : i))]));
+      await call(`/content?level=${level}`, next);
       setData(next); reset();
-      setStatus(connected ? "✅ Deleted." : "Deleted in this tab only. Download the changed files below.");
+      setStatus("✅ Deleted on your computer. Publish to update the website.");
     });
   };
 
-  const download = (s) => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([toJson(data[s])], { type: "application/json" }));
-    a.download = `${s}.json`; a.click(); URL.revokeObjectURL(a.href);
-  };
+  const publish = () => run(async () => {
+    await call("/publish", {});
+    setStatus("✅ Pushed to GitHub. The website updates in a few minutes.");
+  });
 
   const vocab = section === "vocabulary";
   const others = names.flatMap((s) => data[s].map((i) => ({ ...i, s }))).filter((i) => i.id !== editing?.id);
@@ -150,22 +133,13 @@ export default function Admin({ levels, sections }) {
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold lg:text-3xl">🛠️ Admin</h1>
-      <details className="mb-4 rounded-2xl border border-slate-200 bg-white p-4" open={!connected}>
-        <summary className="cursor-pointer font-semibold">{connected ? "Connected to GitHub" : "Connect to GitHub to publish"}</summary>
-        <form onSubmit={connect} className="mt-3 grid gap-3 sm:grid-cols-2">
-          {[["owner", "GitHub username"], ["repo", "Repository"], ["branch", "Branch"], ["token", "Fine-grained access token"]].map(([k, label]) => (
-            <Field key={k} label={label}><input className="field" required type={k === "token" ? "password" : "text"} autoCapitalize="off" autoComplete="off" value={cfg[k]} onChange={(e) => { setCfg({ ...cfg, [k]: e.target.value.trim() }); setConnected(false); }} /></Field>
-          ))}
-          <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember on this device (only on your own phone or computer)</label>
-          <div className="flex gap-2 sm:col-span-2">
-            <button disabled={busy} className="rounded-xl bg-indigo-600 px-4 py-2.5 text-white">Connect</button>
-            <button type="button" onClick={disconnect} className="rounded-xl border border-slate-300 px-4 py-2.5">Forget token</button>
-          </div>
-        </form>
-      </details>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="text-sm text-slate-600">Save stores changes on this computer. Publish sends them to the website.</p>
+        <button type="button" disabled={busy} onClick={publish} className="rounded-xl bg-emerald-600 px-4 py-2.5 font-semibold text-white disabled:opacity-50">⬆ Publish to GitHub</button>
+      </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <select aria-label="Level" className="field !w-auto" value={level} onChange={(e) => changeLevel(e.target.value)}>
+        <select aria-label="Level" className="field !w-auto" value={level} onChange={(e) => { setLevel(e.target.value); reset(); }}>
           {Object.keys(levels).map((l) => <option key={l} value={l}>{l.toUpperCase().replace("-", ".")}</option>)}
         </select>
         {names.map((s) => (
@@ -193,7 +167,13 @@ export default function Admin({ levels, sections }) {
               <input aria-label="Perfekt" placeholder="Perfekt: hat …" autoCapitalize="off" className="field col-span-full" value={form.perfekt} onChange={up("perfekt")} />
             </fieldset>
           )}
-          {!vocab && area("explanation", "Explanation (optional)")}
+          {section === "grammar" && (
+            <div>
+              <span className="mb-1 block text-sm font-medium">Explanation</span>
+              <RichEditor key={version} initial={form.html} onChange={(html) => setForm((f) => ({ ...f, html }))} />
+            </div>
+          )}
+          {!vocab && section !== "grammar" && area("explanation", "Explanation (optional)")}
           {area("fa", vocab ? "Persian meaning" : "Persian translation / explanation")}
           {section !== "points" && area("examples", section === "stories" ? "Story: one sentence per line — German | Persian" : "Examples: one per line — German | Persian", { rows: section === "stories" ? 8 : 3 })}
           {text("audio", "Audio file in public/audio (optional)")}
@@ -209,7 +189,7 @@ export default function Admin({ levels, sections }) {
             </div>
           </details>
           <div className="flex flex-wrap gap-2">
-            <button disabled={busy} className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white disabled:opacity-50">{connected ? "Publish" : "Save draft"}</button>
+            <button disabled={busy} className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white disabled:opacity-50">Save</button>
             {editing && <button type="button" onClick={reset} className="rounded-xl border border-slate-300 px-4 py-3">Cancel</button>}
             {editing && <button type="button" disabled={busy} onClick={remove} className="ml-auto rounded-xl px-4 py-3 text-rose-600">Delete</button>}
           </div>
@@ -218,14 +198,8 @@ export default function Admin({ levels, sections }) {
         <aside className="rounded-2xl border border-slate-200 bg-white p-3">
           <h2 className="mb-2 font-semibold">Existing ({data[section].length})</h2>
           <ul className="max-h-[32rem] overflow-y-auto">
-            {data[section].map((i) => <li key={i.id}><button type="button" disabled={busy} onClick={() => { setEditing(i); setForm(toForm(i)); setStatus(""); }} className="w-full rounded-lg px-2 py-2 text-left text-sm hover:bg-slate-100">✏️ {nameOf(i)}</button></li>)}
+            {data[section].map((i) => <li key={i.id}><button type="button" disabled={busy} onClick={() => { open(i); setStatus(""); }} className="w-full rounded-lg px-2 py-2 text-left text-sm hover:bg-slate-100">✏️ {nameOf(i)}</button></li>)}
           </ul>
-          {changed.length > 0 && (
-            <div className="mt-3 border-t border-slate-100 pt-3">
-              <p className="mb-2 text-sm text-slate-600">Replace these in content/{level}/:</p>
-              {changed.map((s) => <button key={s} type="button" onClick={() => download(s)} className="mr-2 mb-2 rounded-lg bg-emerald-100 px-3 py-2 text-sm">⬇ {s}.json</button>)}
-            </div>
-          )}
         </aside>
       </div>
     </>

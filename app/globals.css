@@ -10,3 +10,16 @@ article:target { outline: 3px solid #6366f1; }
 .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .face-back { transform: rotateY(180deg); }
 @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+.rich { overflow-x: auto; overflow-wrap: break-word; }
+.rich h2 { font-size: 1.35rem; font-weight: 700; margin: 1rem 0 .5rem; }
+.rich h3 { font-size: 1.15rem; font-weight: 600; margin: .8rem 0 .4rem; }
+.rich h4 { font-weight: 600; margin: .6rem 0 .3rem; }
+.rich p { margin: .35rem 0; }
+.rich ul { list-style: disc; padding-inline-start: 1.5rem; }
+.rich ol { list-style: decimal; padding-inline-start: 1.5rem; }
+.rich a { color: #4f46e5; text-decoration: underline; }
+.rich blockquote { border-inline-start: 4px solid #c7d2fe; padding-inline-start: .75rem; }
+.rich table { border-collapse: collapse; width: 100%; margin: .75rem 0; }
+.rich th, .rich td { border: 1px solid #cbd5e1; padding: .4rem .6rem; text-align: start; vertical-align: top; min-width: 3rem; }
+.rich th { background: #e0f2fe; font-weight: 600; }
+.rich :is(p,li,td,th,h2,h3,h4,blockquote) { unicode-bidi: plaintext; }
