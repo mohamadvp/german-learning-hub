@@ -1,5 +1,68 @@
 [
- {"id":"g-perfekt","topic":"Freizeit","title":"Perfekt (گذشته‌ی نقلی)","explanation":"Das Perfekt = haben/sein (position 2) + Partizip II (end of the sentence). Movement or change of state takes sein.","fa":"برای صحبت درباره‌ی گذشته: فعل کمکی haben یا sein در جایگاه دوم و Partizip II در آخر جمله. فعل‌های حرکتی و تغییر حالت با sein می‌آیند.","examples":[{"de":"Ich habe Fußball gespielt.","fa":"من فوتبال بازی کردم."},{"de":"Wir sind nach Berlin gefahren.","fa":"ما به برلین رفتیم."}],"related":["v-fahren","v-spielen","n-sein-haben"]},
- {"id":"g-weil","topic":"Alltag","title":"Nebensatz mit „weil“","explanation":"After weil, the conjugated verb goes to the end.","fa":"بعد از weil (چون) فعل صرف‌شده به آخر جمله می‌رود.","examples":[{"de":"Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.","fa":"آلمانی یاد می‌گیرم، چون می‌خواهم در آلمان کار کنم."}],"related":["p-warum"]},
- {"id":"g-dativ","topic":"Familie","title":"Dativ: Artikel","explanation":"der → dem, die → der, das → dem, Plural: die → den (+n on the noun). Verbs like helfen, danken, gehören always take Dativ.","fa":"در حالت داتیو حرف تعریف تغییر می‌کند. فعل‌هایی مثل helfen و danken همیشه داتیو می‌گیرند.","examples":[{"de":"Ich helfe meiner Mutter.","fa":"به مادرم کمک می‌کنم."},{"de":"Das Auto gehört dem Mann.","fa":"ماشین مال آن مرد است."}],"related":["v-helfen","n-dativ-verben"]}
+ {
+  "id": "g-perfekt",
+  "topic": "Freizeit",
+  "title": "Perfekt (گذشته‌ی نقلی)",
+  "explanation": "Das Perfekt = haben/sein (position 2) + Partizip II (end of the sentence). Movement or change of state takes sein.",
+  "fa": "برای صحبت درباره‌ی گذشته: فعل کمکی haben یا sein در جایگاه دوم و Partizip II در آخر جمله. فعل‌های حرکتی و تغییر حالت با sein می‌آیند.",
+  "examples": [
+   {
+    "de": "Ich habe Fußball gespielt.",
+    "fa": "من فوتبال بازی کردم."
+   },
+   {
+    "de": "Wir sind nach Berlin gefahren.",
+    "fa": "ما به برلین رفتیم."
+   }
+  ],
+  "related": [
+   "v-fahren",
+   "v-spielen",
+   "n-sein-haben"
+  ]
+ },
+ {
+  "id": "g-weil",
+  "topic": "Alltag",
+  "title": "Nebensatz mit „weil“",
+  "explanation": "After weil, the conjugated verb goes to the end.",
+  "fa": "بعد از weil (چون) فعل صرف‌شده به آخر جمله می‌رود.",
+  "examples": [
+   {
+    "de": "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.",
+    "fa": "آلمانی یاد می‌گیرم، چون می‌خواهم در آلمان کار کنم."
+   }
+  ],
+  "related": [
+   "p-warum"
+  ]
+ },
+ {
+  "id": "g-dativ",
+  "topic": "Familie",
+  "title": "Dativ: Artikel",
+  "explanation": "der → dem, die → der, das → dem, Plural: die → den (+n on the noun). Verbs like helfen, danken, gehören always take Dativ.",
+  "fa": "در حالت داتیو حرف تعریف تغییر می‌کند. فعل‌هایی مثل helfen و danken همیشه داتیو می‌گیرند.",
+  "examples": [
+   {
+    "de": "Ich helfe meiner Mutter.",
+    "fa": "به مادرم کمک می‌کنم."
+   },
+   {
+    "de": "Das Auto gehört dem Mann.",
+    "fa": "ماشین مال آن مرد است."
+   }
+  ],
+  "related": [
+   "v-helfen",
+   "n-dativ-verben"
+  ]
+ },
+ {
+  "id": "g-test",
+  "topic": "test",
+  "title": "test",
+  "explanation": "positiv +\nkomperativ ++\nsuperlativ +++\ngutbesseram besten\nvielmehram meisten\ngern(e)lieberam liebsten\n...............................................................................................................\nschönschöneram schönsten\nkleinkleineram kleinsten\ngroßgrößeram größten\naltälteram ältesten\nbilligbilligeram billigsten",
+  "related": []
+ }
 ]
