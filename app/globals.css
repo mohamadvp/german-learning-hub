@@ -1,0 +1,12 @@
+@import "tailwindcss";
+body { @apply bg-slate-50 text-slate-900 antialiased; }
+[lang="fa"] { direction: rtl; text-align: right; line-height: 1.9; }
+article { scroll-margin-top: 5rem; }
+article:target { outline: 3px solid #6366f1; }
+.field { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base; }
+.flip { perspective: 1000px; }
+.flip-inner { transform-style: preserve-3d; transition: transform .45s; }
+.flip-inner.on { transform: rotateY(180deg); }
+.face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face-back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }

@@ -1,0 +1,13 @@
+{
+  "name": "german-learning-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "check": "node scripts/check-content.mjs",
+    "build": "npm run check && next build"
+  },
+  "dependencies": { "next": "^16.5.0", "react": "^19.3.1", "react-dom": "^19.3.1" },
+  "devDependencies": { "@tailwindcss/postcss": "^4.3.5", "postcss": "^8.5.34", "tailwindcss": "^4.3.5" }
+}
