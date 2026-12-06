@@ -1,4 +1,23 @@
 [
- {"id":"n-sein-haben","topic":"Freizeit","title":"sein oder haben?","explanation":"gehen, fahren, kommen, fliegen, aufstehen, bleiben, sein → Perfekt mit sein.","fa":"این فعل‌ها در Perfekt با sein می‌آیند.","related":["g-perfekt"]},
- {"id":"n-dativ-verben","topic":"Familie","title":"Dativ-Verben merken","explanation":"helfen, danken, gefallen, gehören, schmecken, antworten + Dativ.","fa":"این فعل‌ها را همراه با داتیو حفظ کنید.","related":["g-dativ","v-helfen"]}
+ {
+  "id": "n-sein-haben",
+  "topic": "Freizeit",
+  "title": "sein oder haben?",
+  "explanation": "gehen, fahren, kommen, fliegen, aufstehen, bleiben, sein → Perfekt mit sein.",
+  "fa": "این فعل‌ها در Perfekt با sein می‌آیند.",
+  "related": [
+   "g-perfekt"
+  ]
+ },
+ {
+  "id": "n-dativ-verben",
+  "topic": "Familie",
+  "title": "Dativ-Verben merken",
+  "explanation": "helfen, danken, gefallen, gehören, schmecken, antworten + Dativ.",
+  "fa": "این فعل‌ها را همراه با داتیو حفظ کنید.",
+  "related": [
+   "g-dativ",
+   "v-helfen"
+  ]
+ }
 ]
