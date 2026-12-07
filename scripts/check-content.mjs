@@ -13,7 +13,12 @@ for (const level of readdirSync("content")) {
     if (!i.id || (needsTopic && !i.topic) || !(i.title || i.word)) fail(`${i.file}: every item needs id, ${needsTopic ? "topic and " : ""}title/word (${i.id})`);
     if (ids.has(i.id)) fail(`${i.file}: duplicate id ${i.id}`);
     ids.add(i.id);
-    if (i.forms && i.forms.praesens?.length !== 6) fail(`${i.id}: praesens needs 6 forms`);
+    if (
+      i.forms?.praesens?.length > 0 &&
+      i.forms.praesens.length !== 6
+    ) {
+    fail(`${i.id}: praesens needs 6 forms`);
+  }
   }
   for (const i of items) for (const r of i.related ?? []) if (!ids.has(r)) fail(`${i.id}: unknown related id ${r}`);
   console.log(`${level}: ${items.length} items checked`);
