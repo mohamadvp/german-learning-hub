@@ -1,139 +1,1157 @@
 [
  {
-  "id": "v-familie",
-  "topic": "Familie",
+  "id": "v-beruf",
+  "topic": "Persönliche Informationen",
   "type": "noun",
-  "word": "Familie",
-  "article": "die",
-  "plural": "die Familien",
-  "fa": "خانواده",
-  "examples": [
-   {
-    "de": "Meine Familie ist groß.",
-    "fa": "خانواده‌ی من بزرگ است."
-   }
-  ],
-  "related": [
-   "s-wochenende"
-  ]
- },
- {
-  "id": "v-bahnhof",
-  "topic": "Reisen",
-  "type": "noun",
-  "word": "Bahnhof",
+  "word": "Beruf",
   "article": "der",
-  "plural": "die Bahnhöfe",
-  "fa": "ایستگاه قطار",
+  "plural": "die Berufe",
+  "fa": "شغل، حرفه",
   "examples": [
    {
-    "de": "Der Zug wartet am Bahnhof.",
-    "fa": "قطار در ایستگاه منتظر است."
-   }
-  ],
-  "related": [
-   "p-weg",
-   "v-fahren"
-  ]
- },
- {
-  "id": "v-wochenende",
-  "topic": "Freizeit",
-  "type": "noun",
-  "word": "Wochenende",
-  "article": "das",
-  "plural": "die Wochenenden",
-  "fa": "آخر هفته",
-  "examples": [
-   {
-    "de": "Was machst du am Wochenende?",
-    "fa": "آخر هفته چه کار می‌کنی؟"
-   }
-  ],
-  "related": [
-   "s-wochenende"
-  ]
- },
- {
-  "id": "v-fahren",
-  "topic": "Reisen",
-  "type": "verb",
-  "word": "fahren",
-  "fa": "رفتن (با وسیله)، راندن",
-  "case": "",
-  "forms": {
-   "praesens": [
-    "fahre",
-    "fährst",
-    "fährt",
-    "fahren",
-    "fahrt",
-    "fahren"
-   ],
-   "perfekt": "ist gefahren"
-  },
-  "examples": [
-   {
-    "de": "Er fährt mit dem Bus.",
-    "fa": "او با اتوبوس می‌رود."
-   }
-  ],
-  "related": [
-   "v-bahnhof"
-  ]
- },
- {
-  "id": "v-spielen",
-  "topic": "Freizeit",
-  "type": "verb",
-  "word": "spielen",
-  "fa": "بازی کردن، نواختن",
-  "case": "Akkusativ",
-  "forms": {
-   "praesens": [
-    "spiele",
-    "spielst",
-    "spielt",
-    "spielen",
-    "spielt",
-    "spielen"
-   ],
-   "perfekt": "hat gespielt"
-  },
-  "examples": [
-   {
-    "de": "Sie spielt Gitarre.",
-    "fa": "او گیتار می‌زند."
+    "de": "Was bist du von Beruf?",
+    "fa": "شغل تو چیست؟"
    }
   ],
   "related": []
  },
  {
-  "id": "v-helfen",
-  "topic": "Familie",
-  "type": "verb",
-  "word": "helfen",
-  "fa": "کمک کردن",
-  "case": "Dativ",
-  "forms": {
-   "praesens": [
-    "helfe",
-    "hilfst",
-    "hilft",
-    "helfen",
-    "helft",
-    "helfen"
-   ],
-   "perfekt": "hat geholfen"
-  },
+  "id": "v-stadt",
+  "topic": "Persönliche Informationen",
+  "type": "noun",
+  "word": "Stadt",
+  "article": "die",
+  "plural": "die Städte",
+  "fa": "شهر",
   "examples": [
    {
-    "de": "Kannst du mir helfen?",
-    "fa": "می‌توانی به من کمک کنی؟"
+    "de": "Ich wohne in einer großen Stadt.",
+    "fa": "من در یک شهر بزرگ زندگی می‌کنم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-land",
+  "topic": "Persönliche Informationen",
+  "type": "noun",
+  "word": "Land",
+  "article": "das",
+  "plural": "die Länder",
+  "fa": "کشور، سرزمین",
+  "examples": [
+   {
+    "de": "Mein Lieblingsland ist Deutschland.",
+    "fa": "کشور مورد علاقه من آلمان است."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-sprache",
+  "topic": "Persönliche Informationen",
+  "type": "noun",
+  "word": "Sprache",
+  "article": "die",
+  "plural": "die Sprachen",
+  "fa": "زبان",
+  "examples": [
+   {
+    "de": "Ich spreche drei Sprachen.",
+    "fa": "من به سه زبان صحبت می‌کنم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-traum",
+  "topic": "Persönliche Informationen",
+  "type": "noun",
+  "word": "Traum",
+  "article": "der",
+  "plural": "die Träume",
+  "fa": "رویا، آرزو",
+  "examples": [
+   {
+    "de": "Mein Traum ist ein Leben in Deutschland.",
+    "fa": "رویای من زندگی در آلمان است."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-freund",
+  "topic": "Familie und Freunde",
+  "type": "noun",
+  "word": "Freund",
+  "article": "der",
+  "plural": "die Freunde",
+  "fa": "دوست (مذکر)، دوست‌پسر",
+  "examples": [
+   {
+    "de": "Mein Freund wohnt in Berlin.",
+    "fa": "دوست من در برلین زندگی می‌کند."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-freundin",
+  "topic": "Familie und Freunde",
+  "type": "noun",
+  "word": "Freundin",
+  "article": "die",
+  "plural": "die Freundinnen",
+  "fa": "دوست (مونث)، دوست‌دختر",
+  "examples": [
+   {
+    "de": "Meine Freundin lernt Deutsch.",
+    "fa": "دوست من آلمانی یاد می‌گیرد."
    }
   ],
   "related": [
-   "g-dativ"
+   "v-freund"
   ]
+ },
+ {
+  "id": "v-oma",
+  "topic": "Familie und Freunde",
+  "type": "noun",
+  "word": "Oma",
+  "article": "die",
+  "plural": "die Omas",
+  "fa": "مادربزرگ",
+  "examples": [
+   {
+    "de": "Meine Oma lebt allein.",
+    "fa": "مادربزرگ من تنها زندگی می‌کند."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-kind",
+  "topic": "Familie und Freunde",
+  "type": "noun",
+  "word": "Kind",
+  "article": "das",
+  "plural": "die Kinder",
+  "fa": "کودک، بچه",
+  "examples": [
+   {
+    "de": "Sie hat zwei Kinder.",
+    "fa": "او دو فرزند دارد."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-kleidung",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Kleidung",
+  "article": "die",
+  "plural": "",
+  "fa": "لباس، پوشاک",
+  "examples": [
+   {
+    "de": "Ich kaufe gerne Kleidung.",
+    "fa": "من دوست دارم لباس بخرم."
+   }
+  ],
+  "related": [
+   "v-hose",
+   "v-jacke"
+  ]
+ },
+ {
+  "id": "v-hose",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Hose",
+  "article": "die",
+  "plural": "die Hosen",
+  "fa": "شلوار",
+  "examples": [
+   {
+    "de": "Ich trage eine schwarze Hose.",
+    "fa": "من یک شلوار مشکی می‌پوشم."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-jacke",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Jacke",
+  "article": "die",
+  "plural": "die Jacken",
+  "fa": "ژاکت، کاپشن",
+  "examples": [
+   {
+    "de": "Die Jacke ist sehr schön.",
+    "fa": "این کاپشن خیلی زیباست."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-mantel",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Mantel",
+  "article": "der",
+  "plural": "die Mäntel",
+  "fa": "پالتو",
+  "examples": [
+   {
+    "de": "Der Mantel steht dir gut.",
+    "fa": "این پالتو به تو می‌آید."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-pullover",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Pullover",
+  "article": "der",
+  "plural": "die Pullover",
+  "fa": "پلیور",
+  "examples": [
+   {
+    "de": "Der Pullover ist blau.",
+    "fa": "پلیور آبی است."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-bluse",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Bluse",
+  "article": "die",
+  "plural": "die Blusen",
+  "fa": "بلوز زنانه",
+  "examples": [
+   {
+    "de": "Sie trägt eine weiße Bluse.",
+    "fa": "او یک بلوز سفید پوشیده است."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-anzug",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Anzug",
+  "article": "der",
+  "plural": "die Anzüge",
+  "fa": "کت‌وشلوار",
+  "examples": [
+   {
+    "de": "Er trägt einen schwarzen Anzug.",
+    "fa": "او یک کت‌وشلوار مشکی پوشیده است."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-t-shirt",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "T-Shirt",
+  "article": "das",
+  "plural": "die T-Shirts",
+  "fa": "تی‌شرت",
+  "examples": [
+   {
+    "de": "Das T-Shirt gefällt mir.",
+    "fa": "این تی‌شرت مورد پسند من است."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-kleid",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Kleid",
+  "article": "das",
+  "plural": "die Kleider",
+  "fa": "لباس زنانه، پیراهن",
+  "examples": [
+   {
+    "de": "Das Kleid ist sehr schön.",
+    "fa": "این لباس خیلی زیباست."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-rock",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Rock",
+  "article": "der",
+  "plural": "die Röcke",
+  "fa": "دامن",
+  "examples": [
+   {
+    "de": "Der Rock ist nicht teuer.",
+    "fa": "این دامن گران نیست."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-stiefel",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Stiefel",
+  "article": "der",
+  "plural": "die Stiefel",
+  "fa": "چکمه",
+  "examples": [
+   {
+    "de": "Die Stiefel sind braun.",
+    "fa": "چکمه‌ها قهوه‌ای هستند."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-schuh",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Schuh",
+  "article": "der",
+  "plural": "die Schuhe",
+  "fa": "کفش",
+  "examples": [
+   {
+    "de": "Die Schuhe passen mir gut.",
+    "fa": "این کفش‌ها اندازه من هستند."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-groesse",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Größe",
+  "article": "die",
+  "plural": "die Größen",
+  "fa": "اندازه، سایز",
+  "examples": [
+   {
+    "de": "Welche Größe brauchen Sie?",
+    "fa": "چه سایزی نیاز دارید؟"
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-farbe",
+  "topic": "Kleidung und Mode",
+  "type": "noun",
+  "word": "Farbe",
+  "article": "die",
+  "plural": "die Farben",
+  "fa": "رنگ",
+  "examples": [
+   {
+    "de": "Welche Farbe gefällt dir?",
+    "fa": "کدام رنگ را دوست دا��ی؟"
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-wohnen",
+  "topic": "Persönliche Informationen",
+  "type": "verb",
+  "word": "wohnen",
+  "fa": "ساکن بودن، زندگی کردن",
+  "case": "",
+  "forms": {
+   "praesens": [
+    "wohne",
+    "wohnst",
+    "wohnt",
+    "wohnen",
+    "wohnt",
+    "wohnen"
+   ],
+   "perfekt": "hat gewohnt"
+  },
+  "examples": [
+   {
+    "de": "Ich wohne in Berlin.",
+    "fa": "من در برلین زندگی می‌کنم."
+   }
+  ],
+  "related": [
+   "v-stadt",
+   "v-land"
+  ]
+ },
+ {
+  "id": "v-kommen",
+  "topic": "Persönliche Informationen",
+  "type": "verb",
+  "word": "kommen",
+  "fa": "آمدن، اهل جایی بودن",
+  "case": "",
+  "forms": {
+   "praesens": [
+    "komme",
+    "kommst",
+    "kommt",
+    "kommen",
+    "kommt",
+    "kommen"
+   ],
+   "perfekt": "ist gekommen"
+  },
+  "examples": [
+   {
+    "de": "Ich komme aus dem Iran.",
+    "fa": "من اهل ایران هستم."
+   }
+  ],
+  "related": [
+   "v-land"
+  ]
+ },
+ {
+  "id": "v-sprechen",
+  "topic": "Persönliche Informationen",
+  "type": "verb",
+  "word": "sprechen",
+  "fa": "صحبت کردن",
+  "case": "",
+  "forms": {
+   "praesens": [
+    "spreche",
+    "sprichst",
+    "spricht",
+    "sprechen",
+    "sprecht",
+    "sprechen"
+   ],
+   "perfekt": "hat gesprochen"
+  },
+  "examples": [
+   {
+    "de": "Ich spreche Deutsch und Englisch.",
+    "fa": "من آلمانی و انگلیسی صحبت می‌کنم."
+   }
+  ],
+  "related": [
+   "v-sprache"
+  ]
+ },
+ {
+  "id": "v-kennenlernen",
+  "topic": "Familie und Freunde",
+  "type": "verb",
+  "word": "kennenlernen",
+  "fa": "آشنا شدن، ملاقات کردن برای اولین بار",
+  "case": "Akkusativ",
+  "forms": {
+   "praesens": [
+    "lerne kennen",
+    "lernst kennen",
+    "lernt kennen",
+    "lernen kennen",
+    "lernt kennen",
+    "lernen kennen"
+   ],
+   "perfekt": "hat kennengelernt"
+  },
+  "examples": [
+   {
+    "de": "Ich habe Maria 2017 kennengelernt.",
+    "fa": "من در سال ۲۰۱۷ با ماریا آشنا شدم."
+   }
+  ],
+  "related": [
+   "v-freund",
+   "v-freundin"
+  ]
+ },
+ {
+  "id": "v-abholen",
+  "topic": "Alltag",
+  "type": "verb",
+  "word": "abholen",
+  "fa": "دنبال کسی رفتن، تحویل گرفتن",
+  "case": "Akkusativ",
+  "forms": {
+   "praesens": [
+    "hole ab",
+    "holst ab",
+    "holt ab",
+    "holen ab",
+    "holt ab",
+    "holen ab"
+   ],
+   "perfekt": "hat abgeholt"
+  },
+  "examples": [
+   {
+    "de": "Ich hole meine Mutter ab.",
+    "fa": "من دنبال مادرم می‌روم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-einkaufen",
+  "topic": "Alltag",
+  "type": "verb",
+  "word": "einkaufen",
+  "fa": "خرید کردن",
+  "case": "",
+  "forms": {
+   "praesens": [
+    "kaufe ein",
+    "kaufst ein",
+    "kauft ein",
+    "kaufen ein",
+    "kauft ein",
+    "kaufen ein"
+   ],
+   "perfekt": "hat eingekauft"
+  },
+  "examples": [
+   {
+    "de": "Ich kaufe heute Lebensmittel ein.",
+    "fa": "من امروز مواد غذایی می‌خرم."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-einladen",
+  "topic": "Familie und Freunde",
+  "type": "verb",
+  "word": "einladen",
+  "fa": "دعوت کردن",
+  "case": "Akkusativ",
+  "forms": {
+   "praesens": [
+    "lade ein",
+    "lädst ein",
+    "lädt ein",
+    "laden ein",
+    "ladet ein",
+    "laden ein"
+   ],
+   "perfekt": "hat eingeladen"
+  },
+  "examples": [
+   {
+    "de": "Ich lade meine Freunde ein.",
+    "fa": "من دوستانم را دعوت می‌کنم."
+   }
+  ],
+  "related": [
+   "v-freund"
+  ]
+ },
+ {
+  "id": "v-aufstehen",
+  "topic": "Alltag",
+  "type": "verb",
+  "word": "aufstehen",
+  "fa": "از خواب بیدار شدن، بلند شدن",
+  "case": "",
+  "forms": {
+   "praesens": [
+    "stehe auf",
+    "stehst auf",
+    "steht auf",
+    "stehen auf",
+    "steht auf",
+    "stehen auf"
+   ],
+   "perfekt": "ist aufgestanden"
+  },
+  "examples": [
+   {
+    "de": "Ich stehe jeden Tag früh auf.",
+    "fa": "من هر روز زود بیدار می‌شوم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "v-gefallen",
+  "topic": "Kleidung und Mode",
+  "type": "verb",
+  "word": "gefallen",
+  "fa": "مورد پسند بودن، خوش آمدن",
+  "case": "Dativ",
+  "forms": {
+   "praesens": [
+    "gefalle",
+    "gefällst",
+    "gefällt",
+    "gefallen",
+    "gefallt",
+    "gefallen"
+   ],
+   "perfekt": "hat gefallen"
+  },
+  "examples": [
+   {
+    "de": "Der Pullover gefällt mir.",
+    "fa": "من از این پلیور خوشم می‌آید."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-passen",
+  "topic": "Kleidung und Mode",
+  "type": "verb",
+  "word": "passen",
+  "fa": "اندازه بودن، مناسب بودن",
+  "case": "Dativ",
+  "forms": {
+   "praesens": [
+    "passe",
+    "passt",
+    "passt",
+    "passen",
+    "passt",
+    "passen"
+   ],
+   "perfekt": "hat gepasst"
+  },
+  "examples": [
+   {
+    "de": "Die Hose passt mir gut.",
+    "fa": "این شلوار اندازه من است."
+   }
+  ],
+  "related": [
+   "v-groesse",
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-stehen",
+  "topic": "Kleidung und Mode",
+  "type": "verb",
+  "word": "stehen",
+  "fa": "به کسی آمدن، مناسب ظاهر بودن",
+  "case": "Dativ",
+  "forms": {
+   "praesens": [
+    "stehe",
+    "stehst",
+    "steht",
+    "stehen",
+    "steht",
+    "stehen"
+   ],
+   "perfekt": "hat gestanden"
+  },
+  "examples": [
+   {
+    "de": "Der Mantel steht dir gut.",
+    "fa": "این پالتو به تو می‌آید."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-tragen",
+  "topic": "Kleidung und Mode",
+  "type": "verb",
+  "word": "tragen",
+  "fa": "پوشیدن، حمل کردن",
+  "case": "Akkusativ",
+  "forms": {
+   "praesens": [
+    "trage",
+    "trägst",
+    "trägt",
+    "tragen",
+    "tragt",
+    "tragen"
+   ],
+   "perfekt": "hat getragen"
+  },
+  "examples": [
+   {
+    "de": "Ich trage gerne Jeans.",
+    "fa": "من دوست دارم شلوار جین بپوشم."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "v-schoen",
+  "topic": "Kleidung und Mode",
+  "type": "adjective",
+  "word": "schön",
+  "fa": "زیبا، قشنگ",
+  "forms": {
+   "komparativ": "schöner",
+   "superlativ": "am schönsten"
+  },
+  "examples": [
+   {
+    "de": "Das Kleid ist schön.",
+    "fa": "این لباس زیباست."
+   }
+  ],
+  "related": [
+   "v-kleidung"
+  ]
+ },
+ {
+  "id": "teuer",
+  "topic": "Alltag",
+  "type": "adjective",
+  "word": "teuer",
+  "fa": "گران",
+  "examples": [
+   {
+    "de": "Das Auto ist sehr teuer.",
+    "fa": "این ماشین خیلی گران است."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "frei",
+  "topic": "Alltag",
+  "type": "adjective",
+  "word": "frei",
+  "fa": "آزاد، خالی",
+  "examples": [
+   {
+    "de": "Am Wochenende habe ich frei.",
+    "fa": "آخر هفته آزاد هستم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "ausmachen",
+  "topic": "Alltag",
+  "type": "verb",
+  "word": "ausmachen",
+  "fa": "خاموش کردن",
+  "case": "Akkusativ",
+  "forms": {
+   "praesens": [
+    "mache aus",
+    "machst aus",
+    "macht aus",
+    "machen aus",
+    "macht aus",
+    "machen aus"
+   ],
+   "perfekt": "hat ausgemacht"
+  },
+  "examples": [
+   {
+    "de": "Mach bitte das Licht aus!",
+    "fa": "لطفاً چراغ را خاموش کن!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "ausdrucken",
+  "topic": "Alltag",
+  "type": "verb",
+  "word": "ausdrucken",
+  "fa": "چاپ کردن، پرینت گرفتن",
+  "forms": {
+   "praesens": [
+    "drucke aus",
+    "druckst aus",
+    "druckt aus",
+    "drucken aus",
+    "druckt aus",
+    "drucken aus"
+   ],
+   "perfekt": "hat ausgedruckt"
+  },
+  "examples": [
+   {
+    "de": "Ich muss das Dokument ausdrucken.",
+    "fa": "باید این سند را پرینت بگیرم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "weltweit",
+  "topic": "Alltag",
+  "type": "adjective",
+  "word": "weltweit",
+  "fa": "در سراسر جهان، جهانی",
+  "examples": [
+   {
+    "de": "Das Unternehmen ist weltweit bekannt.",
+    "fa": "این شرکت در سراسر جهان شناخته‌شده است."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "angst",
+  "topic": "Alltag",
+  "type": "noun",
+  "word": "Angst",
+  "article": "die",
+  "plural": "Ängste",
+  "fa": "ترس، اضطراب",
+  "examples": [
+   {
+    "de": "Ich habe Angst vor Spinnen.",
+    "fa": "من از عنکبوت‌ها می‌ترسم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "kennenlernen",
+  "topic": "Alltag",
+  "type": "verb",
+  "word": "kennenlernen",
+  "fa": "آشنا شدن با کسی، شناختن برای اولین بار",
+  "case": "Akkusativ",
+  "forms": {
+   "praesens": [
+    "lerne kennen",
+    "lernst kennen",
+    "lernt kennen",
+    "lernen kennen",
+    "lernt kennen",
+    "lernen kennen"
+   ],
+   "perfekt": "hat kennengelernt"
+  },
+  "examples": [
+   {
+    "de": "Ich möchte neue Leute kennenlernen.",
+    "fa": "می‌خواهم با افراد جدید آشنا شوم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "neugierig",
+  "topic": "Alltag",
+  "type": "adjective",
+  "word": "neugierig",
+  "fa": "کنجکاو",
+  "examples": [
+   {
+    "de": "Ich bin neugierig auf Deutschland.",
+    "fa": "من درباره آلمان کنجکاو هستم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "bargeld",
+  "topic": "Alltag",
+  "type": "noun",
+  "word": "Bargeld",
+  "article": "das",
+  "fa": "پول نقد",
+  "examples": [
+   {
+    "de": "Ich habe kein Bargeld dabei.",
+    "fa": "همراهم پول نقد ندارم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "freunde-treffen",
+  "topic": "Alltag",
+  "type": "verb",
+  "word": "Freunde treffen",
+  "fa": "دوستان را ملاقات کردن",
+  "forms": {
+   "praesens": [
+    "treffe Freunde",
+    "triffst Freunde",
+    "trifft Freunde",
+    "treffen Freunde",
+    "trefft Freunde",
+    "treffen Freunde"
+   ],
+   "perfekt": "hat Freunde getroffen"
+  },
+  "examples": [
+   {
+    "de": "Am Wochenende treffe ich meine Freunde.",
+    "fa": "آخر هفته دوستانم را ملاقات می‌کنم."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "kennen",
+  "topic": "Alltag",
+  "type": "verb",
+  "word": "kennen",
+  "fa": "شناختن، کسی را شناختن",
+  "case": "Akkusativ",
+  "forms": {
+   "praesens": [
+    "kenne",
+    "kennst",
+    "kennt",
+    "kennen",
+    "kennt",
+    "kennen"
+   ],
+   "perfekt": "hat gekannt"
+  },
+  "examples": [
+   {
+    "de": "Kennst du diesen Mann?",
+    "fa": "آیا این مرد را می‌شناسی؟"
+   }
+  ],
+  "related": [
+   "kennenlernen"
+  ]
+ },
+ {
+  "id": "bild",
+  "topic": "Alltag",
+  "type": "noun",
+  "word": "Bild",
+  "article": "das",
+  "plural": "Bilder",
+  "fa": "عکس، تصویر",
+  "examples": [
+   {
+    "de": "Das Bild ist sehr schön.",
+    "fa": "این عکس خیلی زیباست."
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "tschuess",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Tschüss",
+  "fa": "خداحافظ (غیررسمی)",
+  "examples": [
+   {
+    "de": "Tschüss, bis morgen!",
+    "fa": "خداحافظ، تا فردا!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "auf-wiedersehen",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Auf Wiedersehen",
+  "fa": "خداحافظ (رسمی)",
+  "examples": [
+   {
+    "de": "Auf Wiedersehen und einen schönen Tag!",
+    "fa": "خداحافظ و روز خوبی داشته باشید!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "bis-bald",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Bis bald",
+  "fa": "به زودی می‌بینمت",
+  "examples": [
+   {
+    "de": "Danke für deinen Besuch. Bis bald!",
+    "fa": "ممنون از دیدارت. به زودی می‌بینمت!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "bis-spaeter",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Bis später",
+  "fa": "بعداً می‌بینمت",
+  "examples": [
+   {
+    "de": "Ich muss jetzt gehen. Bis später!",
+    "fa": "الان باید بروم. بعداً می‌بینمت!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "servus",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Servus",
+  "fa": "سلام / خداحافظ (محاوره‌ای، جنوب آلمان و اتریش)",
+  "examples": [
+   {
+    "de": "Servus! Wie geht's?",
+    "fa": "سلام! حالت چطوره؟"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "moin",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Moin",
+  "fa": "سلام / خداحافظ (محاوره‌ای، شمال آلمان)",
+  "examples": [
+   {
+    "de": "Moin! Bis morgen!",
+    "fa": "سلام! تا فردا!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "bis-morgen",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Bis morgen",
+  "fa": "تا فردا",
+  "examples": [
+   {
+    "de": "Wir sehen uns morgen. Bis morgen!",
+    "fa": "فردا همدیگر را می‌بینیم. تا فردا!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "bis-dann",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Bis dann",
+  "fa": "تا بعد، فعلاً",
+  "examples": [
+   {
+    "de": "Ich rufe dich später an. Bis dann!",
+    "fa": "بعداً به تو زنگ می‌زنم. فعلاً!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "mach-es-gut",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Mach's gut!",
+  "fa": "مراقب خودت باش، خداحافظ",
+  "examples": [
+   {
+    "de": "Es war schön mit dir. Mach's gut!",
+    "fa": "از بودن با تو خوشحال شدم. مراقب خودت باش!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "gute-nacht",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Gute Nacht",
+  "fa": "شب بخیر",
+  "examples": [
+   {
+    "de": "Ich gehe jetzt schlafen. Gute Nacht!",
+    "fa": "الان می‌روم بخوابم. شب بخیر!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "schoenen-tag",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Schönen Tag noch!",
+  "fa": "روز خوبی داشته باشید!",
+  "examples": [
+   {
+    "de": "Danke für Ihre Hilfe. Schönen Tag noch!",
+    "fa": "ممنون از کمکتان. روز خوبی داشته باشید!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "schoenes-wochenende",
+  "topic": "Abschied",
+  "type": "other",
+  "word": "Schönes Wochenende!",
+  "fa": "آخر هفته خوبی داشته باشید!",
+  "examples": [
+   {
+    "de": "Bis Freitag! Schönes Wochenende!",
+    "fa": "تا جمعه! آخر هفته خوبی داشته باشید!"
+   }
+  ],
+  "related": []
  }
 ]

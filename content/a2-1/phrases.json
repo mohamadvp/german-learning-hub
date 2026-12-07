@@ -1,32 +1,9 @@
 [
  {
   "id": "p-weg",
-  "topic": "Reisen",
-  "title": "Wie komme ich zum Bahnhof?",
-  "fa": "چطور به ایستگاه قطار بروم؟",
-  "examples": [
-   {
-    "de": "Gehen Sie geradeaus und dann links.",
-    "fa": "مستقیم بروید و بعد به چپ."
-   }
-  ],
-  "related": [
-   "v-bahnhof"
-  ]
- },
- {
-  "id": "p-warum",
-  "topic": "Alltag",
-  "title": "Warum lernst du Deutsch?",
-  "fa": "چرا آلمانی یاد می‌گیری؟",
-  "examples": [
-   {
-    "de": "Weil es mir Spaß macht.",
-    "fa": "چون برایم لذت‌بخش است."
-   }
-  ],
-  "related": [
-   "g-weil"
-  ]
+  "topic": "Kleidung und Mode",
+  "title": "Haben Sie das in Größe M / in Blau?",
+  "fa": "Haben Sie das in Größe M / in Blau?",
+  "related": []
  }
 ]

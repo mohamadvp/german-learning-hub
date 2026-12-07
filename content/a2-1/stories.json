@@ -3,10 +3,7 @@
   "id": "s-wochenende",
   "topic": "Freizeit",
   "title": "Mein Wochenende",
-  "related": [
-   "v-wochenende",
-   "v-familie"
-  ],
+  "related": [],
   "html": "<h2>Mein Wochenende</h2><p>Am Samstag bin ich mit meiner Familie an einen See gefahren. Wir haben Ball gespielt und viel gelacht.</p><p>Am Sonntag bin ich zu Hause geblieben, weil es geregnet hat.</p>",
   "explanation": "Mein Wochenende Am Samstag bin ich mit meiner Familie an einen See gefahren. Wir haben Ball gespielt und viel gelacht. Am Sonntag bin ich zu Hause geblieben, weil es geregnet hat.",
   "words": [
