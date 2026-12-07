@@ -1,4 +1,30 @@
 [
- {"id":"e-daumen","topic":"Alltag","title":"Ich drücke dir die Daumen!","fa":"برایت آرزوی موفقیت می‌کنم!","examples":[{"de":"Du hast morgen eine Prüfung? Ich drücke dir die Daumen!","fa":"فردا امتحان داری؟ برایت آرزوی موفقیت می‌کنم!"}],"related":[]},
- {"id":"e-egal","topic":"Alltag","title":"Das ist mir egal.","fa":"برایم فرقی نمی‌کند.","examples":[{"de":"Tee oder Kaffee? – Das ist mir egal.","fa":"چای یا قهوه؟ – برایم فرقی نمی‌کند."}],"related":["g-dativ"]}
+ {
+  "id": "e-daumen",
+  "topic": "Alltag",
+  "title": "Ich drücke dir die Daumen!",
+  "fa": "برایت آرزوی موفقیت می‌کنم!",
+  "examples": [
+   {
+    "de": "Du hast morgen eine Prüfung? Ich drücke dir die Daumen!",
+    "fa": "فردا امتحان داری؟ برایت آرزوی موفقیت می‌کنم!"
+   }
+  ],
+  "related": []
+ },
+ {
+  "id": "e-egal",
+  "topic": "Alltag",
+  "title": "Das ist mir egal.",
+  "fa": "برایم فرقی نمی‌کند.",
+  "examples": [
+   {
+    "de": "Tee oder Kaffee? – Das ist mir egal.",
+    "fa": "چای یا قهوه؟ – برایم فرقی نمی‌کند."
+   }
+  ],
+  "related": [
+   "g-dativ"
+  ]
+ }
 ]
