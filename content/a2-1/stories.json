@@ -3,25 +3,35 @@
   "id": "s-wochenende",
   "topic": "Freizeit",
   "title": "Mein Wochenende",
-  "examples": [
-   {
-    "de": "Am Samstag bin ich mit meiner Familie an einen See gefahren.",
-    "fa": "شنبه با خانواده‌ام به کنار یک دریاچه رفتم."
-   },
-   {
-    "de": "Wir haben Ball gespielt und viel gelacht.",
-    "fa": "توپ‌بازی کردیم و خیلی خندیدیم."
-   },
-   {
-    "de": "Am Sonntag bin ich zu Hause geblieben, weil es geregnet hat.",
-    "fa": "یکشنبه در خانه ماندم، چون باران آمد."
-   }
-  ],
   "related": [
    "g-perfekt",
    "g-weil",
    "v-wochenende",
    "v-familie"
+  ],
+  "html": "<h2>Mein Wochenende</h2><p>Am Samstag bin ich mit meiner Familie an einen See gefahren. Wir haben Ball gespielt und viel gelacht.</p><p>Am Sonntag bin ich zu Hause geblieben, weil es geregnet hat.</p>",
+  "explanation": "Mein Wochenende Am Samstag bin ich mit meiner Familie an einen See gefahren. Wir haben Ball gespielt und viel gelacht. Am Sonntag bin ich zu Hause geblieben, weil es geregnet hat.",
+  "words": [
+   {
+    "de": "das Wochenende",
+    "fa": "آخر هفته"
+   },
+   {
+    "de": "die Familie",
+    "fa": "خانواده"
+   },
+   {
+    "de": "der See",
+    "fa": "دریاچه"
+   },
+   {
+    "de": "lachen",
+    "fa": "خندیدن"
+   },
+   {
+    "de": "regnen",
+    "fa": "باران آمدن"
+   }
   ]
  }
 ]
