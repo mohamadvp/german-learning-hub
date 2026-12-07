@@ -19,7 +19,7 @@ export default async function Page({ params }) {
   const step = (item, label) => item ? <Link href={`/${level}/grammar/${item.id}/`} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium">{label}</Link> : <span />;
   return (
     <div className="md:flex md:gap-8">
-      <GrammarNav level={level} current={id} topics={list.map(({ id, title, topic }) => ({ id, title, topic }))} />
+      <GrammarNav level={level} current={id} topics={list.map(({ id, title }) => ({ id, title }))} />
       <div className="min-w-0 flex-1 space-y-4">
         <h1 lang="de" className="text-2xl font-bold lg:text-3xl">{g.title}</h1>
         <section className="rounded-2xl border border-slate-200 bg-white p-5">

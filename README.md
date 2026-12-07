@@ -49,7 +49,7 @@ Edit the files in `content/a2-1/`, then commit and push (editing on github.com a
       "related": []
     }
 
-- `id` must be unique; `topic` creates the filter buttons.
+- `id` must be unique; `topic` creates the filter buttons (grammar items have no topic).
 - `related` takes ids from any section; links appear on both sides.
 - Verbs: add `case` ("Akkusativ" / "Dativ") and `forms` (see `helfen`).
 - Own recordings: put `schule.mp3` in `public/audio/` and add `"audio": "schule.mp3"`.

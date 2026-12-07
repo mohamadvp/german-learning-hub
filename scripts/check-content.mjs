@@ -9,7 +9,8 @@ for (const level of readdirSync("content")) {
   }
   const ids = new Set();
   for (const i of items) {
-    if (!i.id || !i.topic || !(i.title || i.word)) fail(`${i.file}: every item needs id, topic and title/word (${i.id})`);
+    const needsTopic = !i.file.endsWith("grammar.json"); // grammar has no topics
+    if (!i.id || (needsTopic && !i.topic) || !(i.title || i.word)) fail(`${i.file}: every item needs id, ${needsTopic ? "topic and " : ""}title/word (${i.id})`);
     if (ids.has(i.id)) fail(`${i.file}: duplicate id ${i.id}`);
     ids.add(i.id);
     if (i.forms && i.forms.praesens?.length !== 6) fail(`${i.id}: praesens needs 6 forms`);

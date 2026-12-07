@@ -47,9 +47,10 @@ function storyItem(form, original) {
 function toItem(form, section, original) {
   if (section === "stories") return storyItem(form, original);
   const item = { ...original, id: form.id, topic: form.topic.trim() };
+  if (section === "grammar") delete item.topic; // grammar has no topic
   const set = (key, value) => { if (value && value.length) item[key] = value; else delete item[key]; };
   const vocab = section === "vocabulary";
-  if (!item.topic) throw new Error("Please enter a topic.");
+  if (!item.topic && section !== "grammar") throw new Error("Please enter a topic.");
   if (vocab) {
     if (!form.word.trim()) throw new Error("Please enter the German word.");
     if (!form.fa.trim()) throw new Error("Please enter the Persian meaning.");
@@ -212,8 +213,8 @@ export default function Admin({ levels, sections }) {
           <>
           <div className="grid gap-3 sm:grid-cols-2">
             {vocab ? text("word", "German word (without article)", { lang: "de" }) : text("title", "Title (German)", { lang: "de" })}
-            {text("topic", "Topic (e.g. Familie)", { list: "topics" })}
-            <datalist id="topics">{[...new Set(others.map((i) => i.topic))].map((t) => <option key={t} value={t} />)}</datalist>
+            {section !== "grammar" && text("topic", "Topic (e.g. Familie)", { list: "topics" })}
+            <datalist id="topics">{[...new Set(others.map((i) => i.topic).filter(Boolean))].map((t) => <option key={t} value={t} />)}</datalist>
             {vocab && <Field label="Word type"><select className="field" value={form.type} onChange={up("type")}>{["noun", "verb", "other"].map((t) => <option key={t}>{t}</option>)}</select></Field>}
             {vocab && form.type === "noun" && <Field label="Article"><select className="field" value={form.article} onChange={up("article")}>{["", "der", "die", "das"].map((t) => <option key={t} value={t}>{t || "—"}</option>)}</select></Field>}
             {vocab && form.type === "noun" && text("plural", "Plural (with die)")}

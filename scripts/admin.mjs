@@ -18,7 +18,7 @@ function save(level, data) {
   for (const s of SECTIONS) {
     if (!Array.isArray(data?.[s])) throw new Error(`Missing section ${s}`);
     for (const i of data[s]) {
-      if (!i.id || !i.topic || !(i.title || i.word)) throw new Error(`Incomplete item in ${s}`);
+      if (!i.id || (s !== "grammar" && !i.topic) || !(i.title || i.word)) throw new Error(`Incomplete item in ${s}`);
       if (ids.has(i.id)) throw new Error(`Duplicate id ${i.id}`);
       ids.add(i.id);
     }
