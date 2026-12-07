@@ -22,14 +22,14 @@ export default function Home() {
           </Link>
         ))}
       </div>
-      {data.grammar.length > 0 && (
+      {/* {data.grammar.length > 0 && (
         <>
           <h2 className="mt-8 mb-3 text-lg font-semibold">Grammar topics</h2>
           <div className="flex flex-wrap gap-2">
             {data.grammar.map((g) => <Link key={g.id} href={hrefOf(level, "grammar", g.id)} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm">{titleOf(g)}</Link>)}
           </div>
         </>
-      )}
+      )} */}
     </section>
   ));
 }
