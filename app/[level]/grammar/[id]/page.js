@@ -1,5 +1,6 @@
 import DOMPurify from "isomorphic-dompurify";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import GrammarNav from "@/components/GrammarNav";
 import Related from "@/components/Related";
 import Speak from "@/components/Speak";
@@ -15,7 +16,7 @@ export default async function Page({ params }) {
   const list = LEVELS[level].data.grammar;
   const n = list.findIndex((g) => g.id === id);
   const g = list[n];
-  const step = (item, label) => item ? <Link href={`/${level}/grammar/${item.id}/`} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">{label}</Link> : <span />;
+  const step = (item, label) => item ? <Link href={`/${level}/grammar/${item.id}/`} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium">{label}</Link> : <span />;
   return (
     <div className="md:flex md:gap-8">
       <GrammarNav level={level} current={id} topics={list.map(({ id, title, topic }) => ({ id, title, topic }))} />
@@ -40,7 +41,7 @@ export default async function Page({ params }) {
           </section>
         )}
         <Related level={level} links={relatedOf(level, g)} />
-        <div className="flex justify-between gap-3 pt-2">{step(list[n - 1], "← Previous")}{step(list[n + 1], "Next →")}</div>
+        <div className="flex justify-between gap-3 pt-2">{step(list[n - 1], <><Icon name="arrowLeft" className="h-4 w-4" />Previous</>)}{step(list[n + 1], <>Next<Icon name="arrowRight" className="h-4 w-4" /></>)}</div>
       </div>
     </div>
   );

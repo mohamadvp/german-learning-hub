@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Icon from "./Icon";
+import PageHeader from "./PageHeader";
 import DOMPurify from "dompurify";
 import RichEditor from "./RichEditor";
 import { cleanHtml, textToHtml } from "@/lib/richtext";
@@ -15,15 +17,35 @@ async function call(path, body) {
 
 const PERSONS = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
 const PREFIX = { grammar: "g", vocabulary: "v", phrases: "p", stories: "s", points: "n", expressions: "e" };
-const EMPTY = { id: "", topic: "", title: "", word: "", type: "noun", article: "", plural: "", fa: "", explanation: "", html: "", case: "", audio: "", praesens: ["", "", "", "", "", ""], perfekt: "", examples: "", related: [] };
+const EMPTY = { id: "", topic: "", title: "", word: "", type: "noun", article: "", plural: "", fa: "", explanation: "", html: "", case: "", audio: "", praesens: ["", "", "", "", "", ""], perfekt: "", examples: "", words: [{ de: "", fa: "" }], related: [] };
 const nameOf = (i) => [i.article, i.word].filter(Boolean).join(" ") || i.title;
-const slug = (s) => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = (s) => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const toForm = (i) => ({ ...EMPTY, ...i, html: i.html ?? (i.explanation ? textToHtml(i.explanation) : ""), praesens: i.forms?.praesens ?? EMPTY.praesens, perfekt: i.forms?.perfekt ?? "",
+// Stories saved with the old sentence format open as story text.
+const legacyStory = (i) => i.id?.startsWith("s-") && !i.html && i.examples?.length ? `<h2>${i.title}</h2>` + i.examples.map((e) => `<p>${e.de}</p>`).join("") : null;
+const toForm = (i) => ({ ...EMPTY, ...i, html: i.html ?? legacyStory(i) ?? (i.explanation ? textToHtml(i.explanation) : ""), words: i.words?.length ? i.words : EMPTY.words, praesens: i.forms?.praesens ?? EMPTY.praesens, perfekt: i.forms?.perfekt ?? "",
   examples: (i.examples ?? []).map((e) => `${e.de} | ${e.fa}`).join("\n"), related: i.related ?? [] });
 
 // Turns the form into the JSON item. Unknown fields of an existing item are kept.
+const blockText = (html) => new DOMParser().parseFromString(html.replace(/<(p|div|h\d|li|tr|table|blockquote)[\s>]/gi, "\n$&").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(td|th)>/gi, "$& "), "text/html").body.textContent.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+
+// A story is exactly: rich German text, German words, Persian translations. The first line is its title.
+function storyItem(form, original) {
+  const html = cleanHtml(DOMPurify, form.html);
+  const lines = blockText(html);
+  if (!lines.length) throw new Error("Please write the German story text.");
+  const words = form.words.map((w) => ({ de: w.de.trim(), fa: w.fa.trim() })).filter((w) => w.de || w.fa);
+  for (const w of words) {
+    if (!w.de) throw new Error(`A Persian translation (${w.fa}) has no German word.`);
+    if (!w.fa) throw new Error(`Add the Persian translation for “${w.de}”.`);
+  }
+  const item = { ...original, id: form.id, topic: original.topic || "Geschichten", title: lines[0].slice(0, 70), html, explanation: lines.join(" "), words, related: form.related };
+  for (const key of ["examples", "fa", "audio"]) delete item[key];
+  return item;
+}
+
 function toItem(form, section, original) {
+  if (section === "stories") return storyItem(form, original);
   const item = { ...original, id: form.id, topic: form.topic.trim() };
   const set = (key, value) => { if (value && value.length) item[key] = value; else delete item[key]; };
   const vocab = section === "vocabulary";
@@ -83,6 +105,10 @@ export default function Admin({ levels, sections }) {
 
   const open = (item) => { setEditing(item); setForm(item ? toForm(item) : EMPTY); setVersion((v) => v + 1); };
   const reset = () => open(null);
+  const wordInputs = useRef([]);
+  const setWord = (n, key, value) => setForm((f) => ({ ...f, words: f.words.map((w, i) => (i === n ? { ...w, [key]: value } : w)) }));
+  const addWord = (after) => { setForm((f) => ({ ...f, words: [...f.words.slice(0, after + 1), { de: "", fa: "" }, ...f.words.slice(after + 1)] })); setTimeout(() => wordInputs.current[after + 1]?.focus(), 0); };
+  const removeWord = (n) => setForm((f) => ({ ...f, words: f.words.length > 1 ? f.words.filter((_, i) => i !== n) : [{ de: "", fa: "" }] }));
   const up = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const run = async (fn) => { setBusy(true); setStatus("Working…"); try { await fn(); } catch (e) { setStatus("⚠️ " + e.message); } setBusy(false); };
   const load = (l) => call(`/content?level=${l}`);
@@ -132,10 +158,10 @@ export default function Admin({ levels, sections }) {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold lg:text-3xl">🛠️ Admin</h1>
+      <PageHeader icon="admin" title="Admin" sub="Runs only on your computer" />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
         <p className="text-sm text-slate-600">Save stores changes on this computer. Publish sends them to the website.</p>
-        <button type="button" disabled={busy} onClick={publish} className="rounded-xl bg-emerald-600 px-4 py-2.5 font-semibold text-white disabled:opacity-50">⬆ Publish to GitHub</button>
+        <button type="button" disabled={busy} onClick={publish} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 font-semibold text-white disabled:opacity-50"><Icon name="upload" className="h-4 w-4" />Publish to GitHub</button>
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -143,7 +169,7 @@ export default function Admin({ levels, sections }) {
           {Object.keys(levels).map((l) => <option key={l} value={l}>{l.toUpperCase().replace("-", ".")}</option>)}
         </select>
         {names.map((s) => (
-          <button key={s} type="button" disabled={busy} onClick={() => { setSection(s); reset(); setStatus(""); }} aria-pressed={s === section} className={`rounded-full px-4 py-2 text-sm ${s === section ? "bg-indigo-600 text-white" : "border border-slate-200 bg-white"}`}>{sections[s].icon} {sections[s].name}</button>
+          <button key={s} type="button" disabled={busy} onClick={() => { setSection(s); reset(); setStatus(""); }} aria-pressed={s === section} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm ${s === section ? "bg-indigo-600 text-white" : "border border-slate-200 bg-white"}`}><Icon name={sections[s].icon} className="h-4 w-4" />{sections[s].name}</button>
         ))}
       </div>
       <p role="status" className="mb-3 min-h-6 text-sm">{status}</p>
@@ -151,6 +177,39 @@ export default function Admin({ levels, sections }) {
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_18rem]">
         <form onSubmit={save} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
           <h2 className="font-semibold">{editing ? `Edit: ${nameOf(editing)}` : "New item"}</h2>
+          {section === "stories" ? (
+            <>
+              <div>
+                <h3 className="text-sm font-semibold">1 · German story text</h3>
+                <p className="mb-2 text-xs text-slate-500">Format it like a grammar explanation. The first line becomes the story title.</p>
+                <RichEditor key={version} initial={form.html} onChange={(html) => setForm((f) => ({ ...f, html }))} />
+              </div>
+              <div className="rounded-xl bg-slate-50 p-3">
+                <h3 className="text-sm font-semibold">2 · German words</h3>
+                <p className="mb-2 text-xs text-slate-500">Words used in the story. Press Enter for the next word.</p>
+                {form.words.map((w, n) => (
+                  <div key={n} className="mb-2 flex gap-2">
+                    <input ref={(el) => { wordInputs.current[n] = el; }} lang="de" aria-label={`German word ${n + 1}`} autoCapitalize="off" placeholder="e.g. der See" className="field" value={w.de}
+                      onChange={(e) => setWord(n, "de", e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addWord(n); } }} />
+                    <button type="button" aria-label={`Remove word ${n + 1}`} onClick={() => removeWord(n)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-white hover:text-rose-600"><Icon name="trash" className="h-4 w-4" /></button>
+                  </div>
+                ))}
+                <button type="button" onClick={() => addWord(form.words.length - 1)} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-medium"><Icon name="plus" className="h-4 w-4" />Add word</button>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-3">
+                <h3 className="text-sm font-semibold">3 · Persian translations</h3>
+                <p className="mb-2 text-xs text-slate-500">One translation for each German word above.</p>
+                {form.words.every((w) => !w.de.trim()) && <p className="text-sm text-slate-400">Add German words first.</p>}
+                {form.words.map((w, n) => w.de.trim() && (
+                  <label key={n} className="mb-2 grid items-center gap-2 sm:grid-cols-[12rem_1fr]">
+                    <span lang="de" className="text-sm font-medium break-words">{w.de}</span>
+                    <input lang="fa" dir="rtl" aria-label={`Persian translation of ${w.de}`} className="field" value={w.fa} onChange={(e) => setWord(n, "fa", e.target.value)} onKeyDown={(e) => e.key === "Enter" && e.preventDefault()} />
+                  </label>
+                ))}
+              </div>
+            </>
+          ) : (
+          <>
           <div className="grid gap-3 sm:grid-cols-2">
             {vocab ? text("word", "German word (without article)", { lang: "de" }) : text("title", "Title (German)", { lang: "de" })}
             {text("topic", "Topic (e.g. Familie)", { list: "topics" })}
@@ -183,11 +242,13 @@ export default function Admin({ levels, sections }) {
               {others.map((o) => (
                 <label key={o.id} className="flex items-center gap-2 text-sm">
                   <input type="checkbox" checked={form.related.includes(o.id)} onChange={(e) => setForm({ ...form, related: e.target.checked ? [...form.related, o.id] : form.related.filter((r) => r !== o.id) })} />
-                  {sections[o.s].icon} {nameOf(o)}
+                  <Icon name={sections[o.s].icon} className="h-4 w-4" />{nameOf(o)}
                 </label>
               ))}
             </div>
           </details>
+          </>
+          )}
           <div className="flex flex-wrap gap-2">
             <button disabled={busy} className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white disabled:opacity-50">Save</button>
             {editing && <button type="button" onClick={reset} className="rounded-xl border border-slate-300 px-4 py-3">Cancel</button>}
@@ -198,7 +259,7 @@ export default function Admin({ levels, sections }) {
         <aside className="rounded-2xl border border-slate-200 bg-white p-3">
           <h2 className="mb-2 font-semibold">Existing ({data[section].length})</h2>
           <ul className="max-h-[32rem] overflow-y-auto">
-            {data[section].map((i) => <li key={i.id}><button type="button" disabled={busy} onClick={() => { open(i); setStatus(""); }} className="w-full rounded-lg px-2 py-2 text-left text-sm hover:bg-slate-100">✏️ {nameOf(i)}</button></li>)}
+            {data[section].map((i) => <li key={i.id}><button type="button" disabled={busy} onClick={() => { open(i); setStatus(""); }} className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm hover:bg-slate-100"><Icon name="pen" className="h-4 w-4 text-slate-400" />{nameOf(i)}</button></li>)}
           </ul>
         </aside>
       </div>

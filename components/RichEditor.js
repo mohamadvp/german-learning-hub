@@ -7,7 +7,10 @@ import { cleanHtml, plainToHtml } from "@/lib/richtext";
 export default function RichEditor({ initial, onChange }) {
   const box = useRef(null);
   const saved = useRef(null);
-  useEffect(() => { box.current.innerHTML = cleanHtml(DOMPurify, initial); }, []); // eslint-disable-line
+  useEffect(() => {
+    box.current.innerHTML = cleanHtml(DOMPurify, initial);
+    document.execCommand("defaultParagraphSeparator", false, "p"); // new lines become <p>, not <div>
+  }, []); // eslint-disable-line
 
   // Remember the selection, because color pickers and menus take the focus away.
   useEffect(() => {

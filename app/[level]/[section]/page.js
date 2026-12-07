@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import SectionList from "@/components/SectionList";
 import Vocabulary from "@/components/Vocabulary";
 import { LEVELS, SECTIONS, withLinks } from "@/lib/content";
@@ -12,7 +13,7 @@ export default async function Page({ params }) {
   const items = withLinks(level, section);
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold lg:text-3xl">{SECTIONS[section].icon} {SECTIONS[section].name} <span className="text-base text-slate-500">{LEVELS[level].name}</span></h1>
+      <PageHeader icon={SECTIONS[section].icon} tone={SECTIONS[section].color} title={SECTIONS[section].name} sub={`${LEVELS[level].name} · ${items.length} ${items.length === 1 ? "item" : "items"}`} />
       {section === "vocabulary" ? <Vocabulary level={level} items={items} /> : <SectionList level={level} section={section} items={items} />}
     </>
   );

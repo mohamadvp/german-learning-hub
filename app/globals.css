@@ -23,3 +23,5 @@ article:target { outline: 3px solid #6366f1; }
 .rich th, .rich td { border: 1px solid #cbd5e1; padding: .4rem .6rem; text-align: start; vertical-align: top; min-width: 3rem; }
 .rich th { background: #e0f2fe; font-weight: 600; }
 .rich :is(p,li,td,th,h2,h3,h4,blockquote) { unicode-bidi: plaintext; }
+.rich.story { font-size: 1.1rem; line-height: 1.9; }
+.rich.story h2 { font-size: 1.6rem; margin-top: 0; }

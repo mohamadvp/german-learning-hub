@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
 import { LEVELS } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -9,7 +10,7 @@ export default async function Page({ params }) {
   const list = LEVELS[level].data.grammar;
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold lg:text-3xl">📘 Grammar</h1>
+      <PageHeader icon="grammar" tone="bg-sky-100 text-sky-900" title="Grammar" sub={`${list.length} topics`} />
       {list.length === 0 && <p className="text-slate-500">Nothing here yet.</p>}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {list.map((g, n) => (

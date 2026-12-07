@@ -30,6 +30,10 @@ Site address: https://YOUR_USERNAME.github.io/german-learning-hub/
 with the git login your computer already has (for example SSH or GitHub Desktop's / Git Credential Manager's sign-in).
 `git push` must work once in the terminal first. The live website has no editor and never asks for a token.
 
+## Stories and vocabulary
+A story has three parts in the admin page: the German text (the first line is the title), the German words and their Persian translations.
+Vocabulary is shown as one card per word, in a slider or a grid.
+
 ## Add content by hand
 Edit the files in `content/a2-1/`, then commit and push (editing on github.com also works).
 

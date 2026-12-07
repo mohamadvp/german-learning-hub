@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Icon from "./Icon";
 import Speak from "./Speak";
 import TopicFilter from "./TopicFilter";
 
@@ -20,7 +21,7 @@ export default function Flashcards({ words }) {
       <TopicFilter topics={[...new Set(words.map((w) => w.topic))]} value={topic} onChange={(t) => restart(t)} />
       <div className="mb-2 flex items-center justify-between text-sm text-slate-500">
         <span>{queue.length} of {inTopic(topic).length} left</span>
-        <button type="button" onClick={() => restart(topic, true)} className="p-2">🔀 Shuffle</button>
+        <button type="button" onClick={() => restart(topic, true)} className="inline-flex items-center gap-1.5 p-2"><Icon name="shuffle" className="h-4 w-4" /> Shuffle</button>
       </div>
       {card ? (
         <>
@@ -42,7 +43,7 @@ export default function Flashcards({ words }) {
         </>
       ) : (
         <div className="rounded-3xl bg-emerald-100 p-8 text-center">
-          <p className="mb-3 text-xl">🎉 Sehr gut!</p>
+          <p className="mb-3 flex items-center justify-center gap-2 text-xl font-semibold text-emerald-800"><Icon name="check" /> Sehr gut!</p>
           <button type="button" onClick={() => restart(topic, true)} className="rounded-xl bg-white px-4 py-3">Practice again</button>
         </div>
       )}

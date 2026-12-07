@@ -1,86 +1,126 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import ItemCard from "./ItemCard";
-import Speak from "./Speak";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Icon from "./Icon";
 import TopicFilter from "./TopicFilter";
-import { titleOf } from "@/lib/content";
+import VocabCard from "./VocabCard";
 
-const ARTICLE = { der: "border-t-blue-500", die: "border-t-rose-500", das: "border-t-emerald-500" };
-
-function FlipCard({ word, onDetails }) {
-  const [on, setOn] = useState(false);
-  const face = `face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-t-4 border-slate-200 bg-white p-3 text-center shadow-sm ${ARTICLE[word.article] || "border-t-violet-500"}`;
-  return (
-    <div>
-      <button type="button" onClick={() => setOn(!on)} aria-pressed={on} className="flip block h-40 w-full">
-        <span className={`flip-inner relative block h-full w-full ${on ? "on" : ""}`}>
-          <span className={face} aria-hidden={on}><span lang="de" className="text-xl font-bold break-words">{titleOf(word)}</span><span className="mt-2 text-xs text-slate-400">{word.topic} · tap to flip</span></span>
-          <span className={`${face} face-back`} aria-hidden={!on}><span lang="fa" className="w-full !text-center text-xl">{word.fa}</span>{word.plural && <span className="mt-2 text-xs text-slate-500">Pl. {word.plural}</span>}</span>
-        </span>
-      </button>
-      <div className="mt-1 flex items-center justify-between">
-        <Speak text={titleOf(word)} audio={word.audio} />
-        <button type="button" onClick={onDetails} className="p-2 text-sm text-indigo-600">Details →</button>
-      </div>
-    </div>
-  );
-}
+const GAP = 16;
 
 export default function Vocabulary({ level, items }) {
   const [topic, setTopic] = useState("All");
-  const [view, setView] = useState("grid");
-  const [open, setOpen] = useState(null);
-  const dialog = useRef(null);
+  const [view, setView] = useState("slider");
+  const [ready, setReady] = useState(false);
+  const [pos, setPos] = useState({ index: 0, end: false, vis: 1 });
+  const track = useRef(null);
+  const pending = useRef(null);
+  const shown = useMemo(() => items.filter((i) => topic === "All" || i.topic === topic), [items, topic]);
+  const last = shown.length - 1;
+
+  const stepWidth = () => (track.current?.children[0]?.offsetWidth ?? 0) + GAP;
+  const measure = () => {
+    const el = track.current;
+    if (!el) return;
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    setPos({ index: Math.min(last, Math.round(el.scrollLeft / stepWidth())), end, vis: Math.max(1, Math.round((el.clientWidth + GAP) / stepWidth())) });
+  };
+  const goTo = (i, smooth = true) => {
+    const n = Math.max(0, Math.min(last, i));
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.current?.scrollTo({ left: n * stepWidth(), behavior: smooth && !calm ? "smooth" : "auto" });
+  };
 
   useEffect(() => {
-    try { setView(localStorage.getItem("glh-view") || "grid"); } catch {}
-    const fromHash = () => setOpen(items.find((i) => i.id === location.hash.slice(1)) || null);
+    try { if (localStorage.getItem("glh-vocab-view") === "grid") setView("grid"); } catch {}
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (!items.some((i) => i.id === id)) return;
+      pending.current = id;
+      setTopic("All");
+      setPos((p) => ({ ...p })); // re-run the effect below even if nothing else changed
+    };
     fromHash();
+    setReady(true);
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, [items]);
-  useEffect(() => { if (open) dialog.current.showModal(); else dialog.current.close(); }, [open]);
 
-  const pick = (v) => { setView(v); try { localStorage.setItem("glh-view", v); } catch {} };
-  const close = () => { setOpen(null); history.replaceState(null, "", location.pathname); };
-  const shown = items.filter((i) => topic === "All" || i.topic === topic);
+  useEffect(() => {
+    if (!ready) return;
+    if (pending.current) {
+      const n = shown.findIndex((i) => i.id === pending.current);
+      if (n >= 0) {
+        if (view === "slider") goTo(n, false);
+        else document.getElementById(pending.current)?.scrollIntoView({ block: "center" });
+        pending.current = null;
+      }
+    } else track.current?.scrollTo({ left: 0 });
+    measure();
+  }, [ready, shown, view]); // eslint-disable-line
+
+  // Loops: Next on the last card returns to the first, Previous on the first goes to the last.
+  const step = (dir) => {
+    if (dir > 0) goTo(pos.end || pos.index >= last ? 0 : pos.index + 1);
+    else goTo(pos.index <= 0 ? last : pos.index - 1);
+  };
+  const pick = (v) => { setView(v); try { localStorage.setItem("glh-vocab-view", v); } catch {} };
+  const onKey = (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  };
+  const arrow = (dir, hidden) => (
+    <button type="button" tabIndex={hidden ? -1 : 0} onClick={() => step(dir)} aria-label={dir > 0 ? "Next word" : "Previous word"}
+      className={`absolute top-1/2 z-10 flex max-sm:hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-lg ring-1 ring-slate-200 backdrop-blur transition hover:scale-105 hover:bg-white ${dir > 0 ? "right-0 sm:-right-6" : "left-0 sm:-left-6"} ${hidden ? "pointer-events-none opacity-0" : ""}`}>
+      <Icon name={dir > 0 ? "right" : "left"} />
+    </button>
+  );
 
   return (
     <>
-      <div className="mb-3 inline-flex rounded-xl border border-slate-200 bg-white p-1">
-        {[["grid", "▦ Cards"], ["list", "☰ List"]].map(([v, label]) => (
-          <button key={v} type="button" onClick={() => pick(v)} aria-pressed={view === v} className={`rounded-lg px-4 py-2 text-sm ${view === v ? "bg-indigo-600 text-white" : ""}`}>{label}</button>
-        ))}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+          {[["slider", "slider", "Slider"], ["grid", "grid", "Grid"]].map(([v, icon, label]) => (
+            <button key={v} type="button" onClick={() => pick(v)} aria-pressed={view === v}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium ${view === v ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600"}`}>
+              <Icon name={icon} className="h-4 w-4" />{label}
+            </button>
+          ))}
+        </div>
+        <span className="text-sm text-slate-500">{shown.length} {shown.length === 1 ? "word" : "words"}</span>
       </div>
       <TopicFilter topics={[...new Set(items.map((i) => i.topic))]} value={topic} onChange={setTopic} />
-      {items.length === 0 && <p className="text-slate-500">Nothing here yet.</p>}
-      {view === "grid" ? (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
-          {shown.map((w) => <FlipCard key={w.id} word={w} onDetails={() => setOpen(w)} />)}
-        </div>
+      {shown.length === 0 && <p className="text-slate-500">Nothing here yet.</p>}
+
+      {view === "slider" ? shown.length > 0 && (
+        <section aria-roledescription="carousel" aria-label="Vocabulary cards">
+          <div className="relative">
+            <div ref={track} tabIndex={0} onKeyDown={onKey} onScroll={() => requestAnimationFrame(measure)}
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto rounded-3xl px-0.5 py-1 outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-indigo-400 [&::-webkit-scrollbar]:hidden">
+              {shown.map((w, n) => (
+                <div key={w.id} role="group" aria-label={`${n + 1} of ${shown.length}`}
+                  className={`w-[88%] shrink-0 snap-start transition duration-300 sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)] ${n === pos.index ? "" : "max-sm:scale-95 max-sm:opacity-60"}`}>
+                  <VocabCard level={level} word={w} />
+                </div>
+              ))}
+            </div>
+            {arrow(-1, last < 1)}
+            {arrow(1, last < 1)}
+          </div>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            {last > 0 && <button type="button" onClick={() => step(-1)} aria-label="Previous word (phone)" className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow ring-1 ring-slate-200 sm:hidden"><Icon name="left" className="h-4 w-4" /></button>}
+            {shown.length <= 12 && shown.length > 1 && (
+              <div className="flex items-center gap-1.5">
+                {shown.map((w, n) => <button key={w.id} type="button" onClick={() => goTo(n)} aria-label={`Go to word ${n + 1}`} className={`h-2 rounded-full transition-all ${n === pos.index ? "w-6 bg-indigo-600" : "w-2 bg-slate-300 hover:bg-slate-400"}`} />)}
+              </div>
+            )}
+            <span className="min-w-16 rounded-full bg-slate-100 px-3 py-1 text-center text-xs font-medium text-slate-600 tabular-nums">{pos.vis > 1 ? `${pos.index + 1}–${Math.min(shown.length, pos.index + pos.vis)}` : pos.index + 1} / {shown.length}</span>
+            {last > 0 && <button type="button" onClick={() => step(1)} aria-label="Next word (phone)" className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow ring-1 ring-slate-200 sm:hidden"><Icon name="right" className="h-4 w-4" /></button>}
+          </div>
+        </section>
       ) : (
-        <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          {shown.map((w) => (
-            <li key={w.id} className="flex items-center gap-3 px-3 py-2">
-              <Speak text={titleOf(w)} audio={w.audio} />
-              <button type="button" onClick={() => setOpen(w)} className="grid min-w-0 flex-1 grid-cols-2 items-center gap-2 py-1 text-left md:grid-cols-4">
-                <span lang="de" className="font-semibold break-words">{titleOf(w)}</span>
-                <span lang="fa">{w.fa}</span>
-                <span className="hidden text-sm text-slate-500 md:block">{w.plural || w.forms?.perfekt}</span>
-                <span className="hidden text-sm text-slate-500 md:block">{[w.topic, w.case].filter(Boolean).join(" · ")}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {shown.map((w) => <VocabCard key={w.id} level={level} word={w} />)}
+        </div>
       )}
-      <dialog ref={dialog} onClose={close} onClick={(e) => e.target === dialog.current && close()} className="m-auto max-h-[85dvh] w-[min(34rem,calc(100%-2rem))] rounded-2xl bg-white p-2 backdrop:bg-black/50">
-        {open && (
-          <>
-            <button type="button" onClick={close} className="ml-auto block px-3 py-2 text-sm">✕ Close</button>
-            <ItemCard level={level} item={{ ...open, id: undefined }} related={open.links} />
-          </>
-        )}
-      </dialog>
     </>
   );
 }
