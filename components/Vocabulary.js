@@ -8,7 +8,7 @@ const GAP = 16;
 
 export default function Vocabulary({ level, items }) {
   const [topic, setTopic] = useState("All");
-  const [view, setView] = useState("slider");
+  const [view, setView] = useState("grid");
   const [ready, setReady] = useState(false);
   const [pos, setPos] = useState({ index: 0, end: false, vis: 1 });
   const track = useRef(null);
@@ -78,7 +78,7 @@ export default function Vocabulary({ level, items }) {
     <>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
-          {[["slider", "slider", "Slider"], ["grid", "grid", "Grid"]].map(([v, icon, label]) => (
+          {[["grid", "grid", "Grid"], ["slider", "slider", "Slider"]].map(([v, icon, label]) => (
             <button key={v} type="button" onClick={() => pick(v)} aria-pressed={view === v}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium ${view === v ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600"}`}>
               <Icon name={icon} className="h-4 w-4" />{label}
