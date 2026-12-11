@@ -1,4 +1,785 @@
 [
+{
+    "id": "socke",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "die Socke",
+    "fa": "جوراب",
+    "forms": {
+      "plural": "die Socken"
+    },
+    "examples": [
+      {
+        "de": "Ich trage schwarze Socken.",
+        "fa": "من جوراب مشکی می‌پوشم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "rollkragenpullover",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "der Rollkragenpullover",
+    "fa": "پلیور یقه‌اسکی",
+    "forms": {
+      "plural": "die Rollkragenpullover"
+    },
+    "examples": [
+      {
+        "de": "Im Winter trage ich gern einen Rollkragenpullover.",
+        "fa": "در زمستان دوست دارم پلیور یقه‌اسکی بپوشم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "stiefel",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "der Stiefel",
+    "fa": "چکمه",
+    "forms": {
+      "plural": "die Stiefel"
+    },
+    "examples": [
+      {
+        "de": "Diese Stiefel sind sehr schön.",
+        "fa": "این چکمه‌ها خیلی زیبا هستند."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "wanderschuh",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "der Wanderschuh",
+    "fa": "کفش کوهنوردی، کفش طبیعت‌گردی",
+    "forms": {
+      "plural": "die Wanderschuhe"
+    },
+    "examples": [
+      {
+        "de": "Zum Wandern brauche ich gute Wanderschuhe.",
+        "fa": "برای طبیعت‌گردی به کفش مناسب نیاز دارم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "klamotte",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "die Klamotte",
+    "fa": "لباس، پوشاک (محاوره‌ای)",
+    "forms": {
+      "plural": "die Klamotten"
+    },
+    "examples": [
+      {
+        "de": "Ich kaufe gern neue Klamotten.",
+        "fa": "من دوست دارم لباس‌های جدید بخرم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "kleidung",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "die Kleidung",
+    "fa": "لباس، پوشاک",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Deine Kleidung ist sehr elegant.",
+        "fa": "لباس‌هایت خیلی شیک هستند."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "kaufhaus",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "das Kaufhaus",
+    "fa": "فروشگاه بزرگ",
+    "forms": {
+      "plural": "die Kaufhäuser"
+    },
+    "examples": [
+      {
+        "de": "Ich gehe heute ins Kaufhaus.",
+        "fa": "امروز به فروشگاه بزرگ می‌روم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "geschaeft",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "das Geschäft",
+    "fa": "مغازه، فروشگاه",
+    "forms": {
+      "plural": "die Geschäfte"
+    },
+    "examples": [
+      {
+        "de": "Das Geschäft ist heute geschlossen.",
+        "fa": "مغازه امروز بسته است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "stoff",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "der Stoff",
+    "fa": "پارچه، جنس پارچه",
+    "forms": {
+      "plural": "die Stoffe"
+    },
+    "examples": [
+      {
+        "de": "Der Stoff fühlt sich weich an.",
+        "fa": "این پارچه نرم است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "modemesse",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "die Modemesse",
+    "fa": "نمایشگاه مد",
+    "forms": {
+      "plural": "die Modemessen"
+    },
+    "examples": [
+      {
+        "de": "Viele Designer besuchen die Modemesse.",
+        "fa": "طراحان زیادی از نمایشگاه مد بازدید می‌کنند."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "ethnoelement",
+    "topic": "Kleidung und Mode",
+    "type": "noun",
+    "word": "das Ethnoelement",
+    "fa": "عنصر قومی یا سنتی در طراحی و مد",
+    "forms": {
+      "plural": "die Ethnoelemente"
+    },
+    "examples": [
+      {
+        "de": "Das Kleid hat interessante Ethnoelemente.",
+        "fa": "این لباس عناصر قومی و سنتی جالبی دارد."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "beige",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "beige",
+    "fa": "بژ",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Ich trage eine beige Hose.",
+        "fa": "من یک شلوار بژ می‌پوشم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "rot",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "rot",
+    "fa": "قرمز",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Das Auto ist rot.",
+        "fa": "ماشین قرمز است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "blau",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "blau",
+    "fa": "آبی",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Der Himmel ist blau.",
+        "fa": "آسمان آبی است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "gruen",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "grün",
+    "fa": "سبز",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Die Tasche ist grün.",
+        "fa": "کیف سبز است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "gelb",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "gelb",
+    "fa": "زرد",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Die Blume ist gelb.",
+        "fa": "گل زرد است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "schwarz",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "schwarz",
+    "fa": "مشکی، سیاه",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Ich habe schwarze Schuhe.",
+        "fa": "من کفش‌های مشکی دارم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "weiss",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "weiß",
+    "fa": "سفید",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Das Hemd ist weiß.",
+        "fa": "پیراهن سفید است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "grau",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "grau",
+    "fa": "خاکستری",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Heute ist der Himmel grau.",
+        "fa": "امروز آسمان خاکستری است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "braun",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "braun",
+    "fa": "قهوه‌ای",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Meine Schuhe sind braun.",
+        "fa": "کفش‌های من قهوه‌ای هستند."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "orange",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "orange",
+    "fa": "نارنجی",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Die Jacke ist orange.",
+        "fa": "کاپشن نارنجی است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "rosa",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "rosa",
+    "fa": "صورتی",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Sie trägt ein rosa Kleid.",
+        "fa": "او یک لباس صورتی پوشیده است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "lila",
+    "topic": "Farben",
+    "type": "adjective",
+    "word": "lila",
+    "fa": "بنفش",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Die Blume ist lila.",
+        "fa": "گل بنفش است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "leicht",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "leicht",
+    "fa": "سبک، آسان؛ در مورد غذا: سبک",
+    "forms": {
+      "komparativ": "leichter",
+      "superlativ": "am leichtesten"
+    },
+    "examples": [
+      {
+        "de": "Ich esse abends lieber leichte Gerichte.",
+        "fa": "من عصرها ترجیح می‌دهم غذاهای سبک بخورم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "farbenblind",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "farbenblind",
+    "fa": "کوررنگ",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Mein Bruder ist farbenblind.",
+        "fa": "برادرم کوررنگ است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "kreativ",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "kreativ",
+    "fa": "خلاق",
+    "forms": {
+      "komparativ": "kreativer",
+      "superlativ": "am kreativsten"
+    },
+    "examples": [
+      {
+        "de": "Sie ist sehr kreativ.",
+        "fa": "او خیلی خلاق است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "ethisch",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "ethisch",
+    "fa": "اخلاقی، مربوط به اصول اخلاقی",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Das ist eine ethische Frage.",
+        "fa": "این یک مسئله اخلاقی است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "moralisch",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "moralisch",
+    "fa": "اخلاقی، مربوط به درست و غلط",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Das war moralisch nicht richtig.",
+        "fa": "این از نظر اخلاقی درست نبود."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "billig",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "billig",
+    "fa": "ارزان",
+    "forms": {
+      "komparativ": "billiger",
+      "superlativ": "am billigsten"
+    },
+    "examples": [
+      {
+        "de": "Dieses T-Shirt ist sehr billig.",
+        "fa": "این تی‌شرت خیلی ارزان است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "extravagant",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "extravagant",
+    "fa": "خاص، غیرمعمول، تجملاتی",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Sie trägt extravagante Kleidung.",
+        "fa": "او لباس‌های خاص و غیرمعمول می‌پوشد."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "kosmopolitisch",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "kosmopolitisch",
+    "fa": "جهان‌وطن، بین‌المللی",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Berlin ist eine kosmopolitische Stadt.",
+        "fa": "برلین شهری بین‌المللی و جهان‌وطن است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "multikulturell",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "multikulturell",
+    "fa": "چندفرهنگی",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Berlin ist eine multikulturelle Stadt.",
+        "fa": "برلین شهری چندفرهنگی است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "multikulti",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "multikulti",
+    "fa": "چندفرهنگی (محاوره‌ای)",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Unser Viertel ist sehr multikulti.",
+        "fa": "محله ما خیلی چندفرهنگی است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "gluecklich",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "glücklich",
+    "fa": "خوشحال، خوشبخت",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Sie ist sehr glücklich.",
+        "fa": "او خیلی خوشحال است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "schwanger",
+    "topic": "Eigenschaften",
+    "type": "adjective",
+    "word": "schwanger",
+    "fa": "باردار",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Maya ist schwanger.",
+        "fa": "مایا باردار است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "verwandte",
+    "topic": "Familie und Beziehungen",
+    "type": "noun",
+    "word": "der Verwandte / die Verwandte",
+    "fa": "فامیل، خویشاوند",
+    "forms": {
+      "plural": "die Verwandten"
+    },
+    "examples": [
+      {
+        "de": "Am Wochenende besuchen wir unsere Verwandten.",
+        "fa": "آخر هفته به دیدن خویشاوندانمان می‌رویم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "kernfamilie",
+    "topic": "Familie und Beziehungen",
+    "type": "noun",
+    "word": "die Kernfamilie",
+    "fa": "خانواده هسته‌ای (والدین و فرزندان)",
+    "forms": {
+      "plural": "die Kernfamilien"
+    },
+    "examples": [
+      {
+        "de": "Die Kernfamilie besteht aus Eltern und Kindern.",
+        "fa": "خانواده هسته‌ای از والدین و فرزندان تشکیل می‌شود."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "patchworkfamilie",
+    "topic": "Familie und Beziehungen",
+    "type": "noun",
+    "word": "die Patchworkfamilie",
+    "fa": "خانواده ترکیبی - سریال ترکی",
+    "forms": {
+      "plural": "die Patchworkfamilien"
+    },
+    "examples": [
+      {
+        "de": "Sie leben in einer Patchworkfamilie.",
+        "fa": "آن‌ها در یک خانواده ترکیبی زندگی می‌کنند."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "erzieherin",
+    "topic": "Familie und Beziehungen",
+    "type": "noun",
+    "word": "die Erzieherin",
+    "fa": "مربی مهدکودک",
+    "forms": {
+      "masculine": "der Erzieher",
+      "plural": "die Erzieherinnen"
+    },
+    "examples": [
+      {
+        "de": "Die Erzieherin spielt mit den Kindern.",
+        "fa": "مربی با بچه‌ها بازی می‌کند."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "reden",
+    "topic": "Alltag",
+    "type": "verb",
+    "word": "reden",
+    "fa": "صحبت کردن، حرف زدن",
+    "forms": {
+      "praesens": {
+        "ich": "rede",
+        "du": "redest",
+        "er_sie_es": "redet",
+        "wir": "reden",
+        "ihr": "redet",
+        "sie_Sie": "reden"
+      },
+      "praeteritum": "redete",
+      "perfekt": "hat geredet"
+    },
+    "examples": [
+      {
+        "de": "Wir reden über unsere Familie.",
+        "fa": "ما درباره خانواده‌مان صحبت می‌کنیم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "empfehlen",
+    "topic": "Alltag",
+    "type": "verb",
+    "word": "empfehlen",
+    "fa": "توصیه کردن، پیشنهاد دادن",
+    "forms": {
+      "praesens": {
+        "ich": "empfehle",
+        "du": "empfiehlst",
+        "er_sie_es": "empfiehlt",
+        "wir": "empfehlen",
+        "ihr": "empfehlt",
+        "sie_Sie": "empfehlen"
+      },
+      "praeteritum": "empfahl",
+      "perfekt": "hat empfohlen"
+    },
+    "examples": [
+      {
+        "de": "Ich empfehle dir diesen Film.",
+        "fa": "من این فیلم را به تو پیشنهاد می‌کنم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "streiten",
+    "topic": "Alltag",
+    "type": "reflexive verb",
+    "word": "sich streiten",
+    "fa": "دعوا کردن، مشاجره کردن",
+    "forms": {
+      "praesens": {
+        "ich": "streite mich",
+        "du": "streitest dich",
+        "er_sie_es": "streitet sich",
+        "wir": "streiten uns",
+        "ihr": "streitet euch",
+        "sie_Sie": "streiten sich"
+      },
+      "praeteritum": "stritt sich",
+      "perfekt": "hat sich gestritten"
+    },
+    "examples": [
+      {
+        "de": "Die Kinder streiten sich oft.",
+        "fa": "بچه‌ها اغلب با هم دعوا می‌کنند."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "sich_schaemen",
+    "topic": "Alltag",
+    "type": "reflexive verb",
+    "word": "sich schämen",
+    "fa": "خجالت کشیدن، شرمنده بودن",
+    "forms": {
+      "praesens": {
+        "ich": "schäme mich",
+        "du": "schämst dich",
+        "er_sie_es": "schämt sich",
+        "wir": "schämen uns",
+        "ihr": "schämt euch",
+        "sie_Sie": "schämen sich"
+      },
+      "praeteritum": "schämte sich",
+      "perfekt": "hat sich geschämt",
+      "imperativ_du": "Schäm dich!"
+    },
+    "examples": [
+      {
+        "de": "Schäm dich!",
+        "fa": "خجالت بکش!"
+      },
+      {
+        "de": "Ich schäme mich für meinen Fehler.",
+        "fa": "من از اشتباهم خجالت می‌کشم."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "umgangssprache",
+    "topic": "Alltag",
+    "type": "noun",
+    "word": "die Umgangssprache",
+    "fa": "زبان محاوره‌ای",
+    "forms": {},
+    "examples": [
+      {
+        "de": "Das Wort ist typisch für die Umgangssprache.",
+        "fa": "این کلمه در زبان محاوره‌ای رایج است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "strasse",
+    "topic": "Alltag",
+    "type": "noun",
+    "word": "die Straße",
+    "fa": "خیابان، جاده",
+    "forms": {
+      "plural": "die Straßen"
+    },
+    "examples": [
+      {
+        "de": "Die Straße ist sehr lang.",
+        "fa": "خیابان خیلی طولانی است."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "gasse",
+    "topic": "Alltag",
+    "type": "noun",
+    "word": "die Gasse",
+    "fa": "کوچه، گذرگاه باریک",
+    "forms": {
+      "plural": "die Gassen"
+    },
+    "examples": [
+      {
+        "de": "Das Restaurant liegt in einer kleinen Gasse.",
+        "fa": "رستوران در یک کوچه کوچک قرار دارد."
+      }
+    ],
+    "related": []
+  },
  {
   "id": "v-beruf",
   "topic": "Persönliche Informationen",
@@ -75,72 +856,6 @@
    {
     "de": "Mein Traum ist ein Leben in Deutschland.",
     "fa": "رویای من زندگی در آلمان است."
-   }
-  ],
-  "related": []
- },
- {
-  "id": "v-freund",
-  "topic": "Familie und Freunde",
-  "type": "noun",
-  "word": "Freund",
-  "article": "der",
-  "plural": "die Freunde",
-  "fa": "دوست (مذکر)، دوست‌پسر",
-  "examples": [
-   {
-    "de": "Mein Freund wohnt in Berlin.",
-    "fa": "دوست من در برلین زندگی می‌کند."
-   }
-  ],
-  "related": []
- },
- {
-  "id": "v-freundin",
-  "topic": "Familie und Freunde",
-  "type": "noun",
-  "word": "Freundin",
-  "article": "die",
-  "plural": "die Freundinnen",
-  "fa": "دوست (مونث)، دوست‌دختر",
-  "examples": [
-   {
-    "de": "Meine Freundin lernt Deutsch.",
-    "fa": "دوست من آلمانی یاد می‌گیرد."
-   }
-  ],
-  "related": [
-   "v-freund"
-  ]
- },
- {
-  "id": "v-oma",
-  "topic": "Familie und Freunde",
-  "type": "noun",
-  "word": "Oma",
-  "article": "die",
-  "plural": "die Omas",
-  "fa": "مادربزرگ",
-  "examples": [
-   {
-    "de": "Meine Oma lebt allein.",
-    "fa": "مادربزرگ من تنها زندگی می‌کند."
-   }
-  ],
-  "related": []
- },
- {
-  "id": "v-kind",
-  "topic": "Familie und Freunde",
-  "type": "noun",
-  "word": "Kind",
-  "article": "das",
-  "plural": "die Kinder",
-  "fa": "کودک، بچه",
-  "examples": [
-   {
-    "de": "Sie hat zwei Kinder.",
-    "fa": "او دو فرزند دارد."
    }
   ],
   "related": []
@@ -485,7 +1200,7 @@
  },
  {
   "id": "v-kennenlernen",
-  "topic": "Familie und Freunde",
+  "topic": "Familie und Beziehungen",
   "type": "verb",
   "word": "kennenlernen",
   "fa": "آشنا شدن، ملاقات کردن برای اولین بار",
@@ -564,34 +1279,6 @@
   ],
   "related": [
    "v-kleidung"
-  ]
- },
- {
-  "id": "v-einladen",
-  "topic": "Familie und Freunde",
-  "type": "verb",
-  "word": "einladen",
-  "fa": "دعوت کردن",
-  "case": "Akkusativ",
-  "forms": {
-   "praesens": [
-    "lade ein",
-    "lädst ein",
-    "lädt ein",
-    "laden ein",
-    "ladet ein",
-    "laden ein"
-   ],
-   "perfekt": "hat eingeladen"
-  },
-  "examples": [
-   {
-    "de": "Ich lade meine Freunde ein.",
-    "fa": "من دوستانم را دعوت می‌کنم."
-   }
-  ],
-  "related": [
-   "v-freund"
   ]
  },
  {
