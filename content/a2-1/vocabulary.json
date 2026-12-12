@@ -629,14 +629,14 @@
     "word": "reden",
     "fa": "صحبت کردن، حرف زدن",
     "forms": {
-      "praesens": {
-        "ich": "rede",
-        "du": "redest",
-        "er_sie_es": "redet",
-        "wir": "reden",
-        "ihr": "redet",
-        "sie_Sie": "reden"
-      },
+      "praesens": [
+        "rede",
+        "redest",
+        "redet",
+        "reden",
+        "redet",
+        "reden"
+      ],
       "praeteritum": "redete",
       "perfekt": "hat geredet"
     },
@@ -655,14 +655,14 @@
     "word": "empfehlen",
     "fa": "توصیه کردن، پیشنهاد دادن",
     "forms": {
-      "praesens": {
-        "ich": "empfehle",
-        "du": "empfiehlst",
-        "er_sie_es": "empfiehlt",
-        "wir": "empfehlen",
-        "ihr": "empfehlt",
-        "sie_Sie": "empfehlen"
-      },
+      "praesens": [
+        "empfehle",
+        "empfiehlst",
+        "empfiehlt",
+        "empfehlen",
+        "empfehlt",
+        "empfehlen"
+      ],
       "praeteritum": "empfahl",
       "perfekt": "hat empfohlen"
     },
@@ -681,14 +681,14 @@
     "word": "sich streiten",
     "fa": "دعوا کردن، مشاجره کردن",
     "forms": {
-      "praesens": {
-        "ich": "streite mich",
-        "du": "streitest dich",
-        "er_sie_es": "streitet sich",
-        "wir": "streiten uns",
-        "ihr": "streitet euch",
-        "sie_Sie": "streiten sich"
-      },
+      "praesens": [
+        "streite mich",
+        "streitest dich",
+        "streitet sich",
+        "streiten uns",
+        "streitet euch",
+        "streiten sich"
+      ],
       "praeteritum": "stritt sich",
       "perfekt": "hat sich gestritten"
     },
@@ -707,14 +707,14 @@
     "word": "sich schämen",
     "fa": "خجالت کشیدن، شرمنده بودن",
     "forms": {
-      "praesens": {
-        "ich": "schäme mich",
-        "du": "schämst dich",
-        "er_sie_es": "schämt sich",
-        "wir": "schämen uns",
-        "ihr": "schämt euch",
-        "sie_Sie": "schämen sich"
-      },
+      "praesens": [
+        "schäme mich",
+        "schämst dich",
+        "schämt sich",
+        "schämen uns",
+        "schämt euch",
+        "schämen sich"
+      ],
       "praeteritum": "schämte sich",
       "perfekt": "hat sich geschämt",
       "imperativ_du": "Schäm dich!"
