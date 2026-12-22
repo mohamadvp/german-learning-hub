@@ -10,6 +10,7 @@ export default function Home() {
         <p className="mt-1 opacity-90">Our course materials in one place.</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href={`/${level}/flashcards/`} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-indigo-700"><Icon name="practice" />Practice words</Link>
+          <Link href={`/${level}/artikel/`} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-indigo-700"><Icon name="artikel" />der · die · das</Link>
           <Link href={`/${level}/search/`} className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-3"><Icon name="search" />Search everything</Link>
         </div>
       </div>

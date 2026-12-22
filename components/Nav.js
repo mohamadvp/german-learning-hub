@@ -15,6 +15,7 @@ export default function Nav() {
   const on = (href) => (href === "/" ? path === "/" : path.startsWith(href));
   const sec = (k) => ({ href: `/${level}/${k}/`, icon: SECTIONS[k].icon, label: SECTIONS[k].name });
   const practice = { href: `/${level}/flashcards/`, icon: "practice", label: "Practice" };
+  const artikel = { href: `/${level}/artikel/`, icon: "artikel", label: "Artikel" };
   const search = { href: `/${level}/search/`, icon: "search", label: "Search" };
   const home = { href: "/", icon: "home", label: "Home" };
 
@@ -49,7 +50,7 @@ export default function Nav() {
           {label("Learn")}
           <div className="space-y-0.5">{Object.keys(SECTIONS).map((k) => side(sec(k)))}</div>
           {label("Tools")}
-          <div className="space-y-0.5">{side(practice)}{side(search)}</div>
+          <div className="space-y-0.5">{side(practice)}{side(artikel)}{side(search)}</div>
         </nav>
         <p className="mt-6 px-2 text-xs text-slate-400">Level {LEVELS[level].name}</p>
       </aside>
@@ -65,7 +66,7 @@ export default function Nav() {
         </div>
       )}
       <nav className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 grid grid-cols-5 rounded-2xl border border-slate-200 bg-white/90 shadow-lg backdrop-blur lg:hidden">
-        {[home, sec("grammar"), { ...sec("vocabulary"), label: "Words" }, practice].map((item) => tab(item, on(item.href)))}
+        {[home, sec("grammar"), { ...sec("vocabulary"), label: "Words" }, practice].map((item) => tab(item, on(item.href) || (item === practice && on(artikel.href))))}
         {tab({ label: "More", icon: "more" }, more || extra.some((i) => on(i.href)), () => setMore(!more))}
       </nav>
     </>

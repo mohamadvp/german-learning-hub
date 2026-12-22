@@ -34,6 +34,11 @@ with the git login your computer already has (for example SSH or GitHub Desktop'
 A story has three parts in the admin page: the German text (the first line is the title), the German words and their Persian translations.
 Vocabulary is shown as one card per word, in a slider or a grid.
 
+## Artikel Trainer
+`/a2-1/artikel/` asks **der, die or das** for every vocabulary word with `"type": "noun"` and an `article`, so new nouns show up by themselves.
+Missed words return in the same session, known words return after 1, 2, 4, 8 and 16 days. Progress and memory notes stay in each visitor's browser.
+Hints and rules are in `lib/artikel.js`.
+
 ## Add content by hand
 Edit the files in `content/a2-1/`, then commit and push (editing on github.com also works).
 
